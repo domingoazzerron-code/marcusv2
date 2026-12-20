@@ -41,25 +41,29 @@ const mcpEl=$("mcp");if(mcpEl){const mt=mcpEl.textContent;mcpEl.addEventListener
 
 /* Film grid + player */
 const SLIDES=8; /* how many recent films the home page slider shows */
-$("grid").innerHTML=FILMS.slice(0,SLIDES).map((f,i)=>`<button class="film" data-v="${f.v}" aria-label="Watch ${esc(f.title)}, ${esc(f.type)}, on YouTube"><img src="https://img.youtube.com/vi/${f.v}/hq720.jpg" onerror="this.onerror=null;this.src=this.src.replace('hq720','hqdefault')" alt="" ${i?'loading="lazy"':'fetchpriority="high"'} decoding="async" width="480" height="360"><span class="play"></span><span class="cap">${esc(f.title)}<small>${esc(f.type)}${f.meta?" · "+esc(f.meta):""}</small></span></button>`).join("");
-/* Recent work slider: swipe, arrows and dots. Cards are the slides. */
-(()=>{const car=$("grid"),cards=[...car.children].filter(c=>c.matches(".film")),dots=$("wdots"),pv=$("wprev"),nx=$("wnext");
-if(!cards.length){$("work").hidden=true;return}
-dots.innerHTML=cards.map((_,i)=>`<button type="button" aria-label="Film ${i+1}"></button>`).join("");const ds=[...dots.children];
-let cur=-1;const set=i=>{if(i===cur)return;cur=i;ds.forEach((d,j)=>d.setAttribute("aria-current",j==i));cards.forEach((c,j)=>c.classList.toggle("is-on",j==i));pv.disabled=i<=0;nx.disabled=i>=cards.length-1};
-const go=i=>{i=Math.max(0,Math.min(cards.length-1,i));car.scrollTo({left:i*car.clientWidth,behavior:reduce?"auto":"smooth"})};
-let t=0;car.addEventListener("scroll",()=>{if(t)return;t=requestAnimationFrame(()=>{t=0;set(Math.round(car.scrollLeft/(car.clientWidth||1)))})},{passive:true});
-pv.onclick=()=>go(cur-1);nx.onclick=()=>go(cur+1);ds.forEach((d,i)=>d.onclick=()=>go(i));
-car.addEventListener("keydown",e=>{if(e.target!==car)return;if(e.key==="ArrowLeft")go(cur-1);else if(e.key==="ArrowRight")go(cur+1)});
-{let lw=innerWidth;addEventListener("resize",()=>{if(innerWidth===lw)return;lw=innerWidth;car.scrollTo({left:Math.max(cur,0)*car.clientWidth,behavior:"auto"})})}set(0)})();
+/* Recent work: one featured film plus a list of the others. Click a list item to feature it; click the big film to play it. */
+(()=>{const list=FILMS.slice(0,SLIDES),q=$("grid"),main=$("wmain"),img=$("wmimg");
+if(!list.length){$("work").hidden=true;return}
+const thumb=(v,el)=>{el.onerror=()=>{el.onerror=null;el.src=el.src.replace("hq720","hqdefault")};el.src="https://img.youtube.com/vi/"+v+"/hq720.jpg"};
+q.innerHTML=list.map((f,i)=>`<button type="button" class="wqi" data-i="${i}" aria-label="Feature ${esc(f.title)}, ${esc(f.type)}"><span class="wqt"><img alt="" loading="lazy" decoding="async" width="240" height="135"></span><span class="wqc"><b>${esc(f.title)}</b><small>${esc(f.type.replace(/^Wedding /i,""))}${f.meta?" · "+esc(f.meta):""}</small></span></button>`).join("");
+const items=[...q.children];items.forEach((b,i)=>thumb(list[i].v,b.querySelector("img")));
+let cur=-1;
+const set=(i,user)=>{if(i===cur)return;const f=list[i];cur=i;
+ main.dataset.v=f.v;main.setAttribute("aria-label","Watch "+f.title+", "+f.type);
+ thumb(f.v,img);img.fetchPriority=i?"auto":"high";
+ $("wmt").textContent=f.title+" · "+f.type;$("wms").textContent=f.meta||"";
+ items.forEach((b,j)=>{b.classList.toggle("on",j===i);if(j===i)b.setAttribute("aria-current","true");else b.removeAttribute("aria-current")});
+ if(user){track("Film Select",{label:f.title+" - "+f.type});const b=items[i];if(q.scrollWidth>q.clientWidth+2)q.scrollTo({left:b.offsetLeft-(q.clientWidth-b.offsetWidth)/2,behavior:reduce?"auto":"smooth"})}};
+items.forEach((b,i)=>b.onclick=()=>set(i,true));
+set(0)})();
 (()=>{let now=null;
 const show=f=>{now=f;$("ytl").href="https://www.youtube.com/watch?v="+f.v;
  $("pt").innerHTML=esc(f.title)+`<small>${esc(f.type)}${f.meta?" · "+esc(f.meta):""}</small>`;
  $("yt").src="https://www.youtube-nocookie.com/embed/"+f.v+"?autoplay=1&playsinline=1&rel=0"};
 /* step through what the visitor is currently filtering by; fall back to all films */
-const list=()=>{const v=[...$("grid").children].map((c,i)=>c.hidden?null:FILMS[i]).filter(Boolean);return v.includes(now)?v:FILMS};
+const list=()=>FILMS.slice(0,SLIDES);
 const step=d=>{const l=list();let i=l.indexOf(now);if(i<0)i=d>0?-1:0;const f=l[(i+d+l.length)%l.length];show(f);track("Film Step",{label:f.title+" - "+f.type})};
-document.addEventListener("click",e=>{const b=e.target.closest(".film[data-v]");if(!b)return;const f=FILMS.find(x=>x.v===b.dataset.v)||(()=>{const c=b.querySelector(".cap");return c?{v:b.dataset.v,title:c.firstChild.textContent,type:(c.querySelector("small")||{}).textContent||"",meta:""}:null})();if(!f)return;track("Film Play",{label:f.title+" - "+f.type});show(f);$("pl").showModal();$("pc").focus()});
+document.addEventListener("click",e=>{const b=e.target.closest(".film[data-v],.wmain[data-v]");if(!b||!b.dataset.v)return;const f=FILMS.find(x=>x.v===b.dataset.v)||(()=>{const c=b.querySelector(".cap");return c?{v:b.dataset.v,title:c.firstChild.textContent,type:(c.querySelector("small")||{}).textContent||"",meta:""}:null})();if(!f)return;track("Film Play",{label:f.title+" - "+f.type});show(f);$("pl").showModal();$("pc").focus()});
 $("pp").onclick=()=>step(-1);$("pn").onclick=()=>step(1);
 $("pr").onclick=()=>{if(!now)return;try{const o=JSON.parse(localStorage.getItem("briefDraft")||"{}")||{};o.br="https://www.youtube.com/watch?v="+now.v;localStorage.setItem("briefDraft",JSON.stringify(o))}catch(e){}
  track("Film Reference",{label:now.title+" - "+now.type});location.href="contact.html"};
