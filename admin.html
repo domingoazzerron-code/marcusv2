@@ -953,7 +953,8 @@ const calc=()=>{const rows=[...$("invItems").children].map(n=>({d:n.querySelecto
   const sub=rows.reduce((t,x)=>t+x.q*x.r,0);
   $("invTot").innerHTML='<div class="g"><span>Total</span><b>'+money(sub)+'</b></div>';
   return{items:rows.filter(x=>x.d||x.r),sub,total:sub}};
-const setLogo=d=>{inv.logo=d||"";$("iLogoP").hidden=$("iLogoX").hidden=!d;if(d)$("iLogoP").src=d;$("iLogoB").textContent=d?"Change logo":"Add logo"};
+const safeLogo=d=>/^data:image\/(?:png|jpeg|jpg|webp|gif|svg\+xml);base64,[a-z0-9+/=\s]+$/i.test(String(d||"").trim())?String(d).trim():"";
+const setLogo=d=>{const ok=safeLogo(d);inv.logo=ok;$("iLogoP").hidden=$("iLogoX").hidden=!ok;if(ok)$("iLogoP").src=ok;$("iLogoB").textContent=ok?"Change logo":"Add logo"};
 const openInv=src=>{const set=jget("adminInvSet",{});let d=src.id&&jget("adminInv",[]).find(x=>x.id===src.id);
   if(!d){const it=src.k&&items.find(x=>x.k===src.k),rec=(src.k&&cache[src.k])||{},f=rec.fields||{};
     d={id:"i"+Date.now().toString(36),no:nextNo(),k:src.k||"",date:dkey(Date.now()),from:set.from||"Marcus Wedding Studio\n"+(CFG.contactEmail||""),logo:set.logo||"",
@@ -966,9 +967,9 @@ const grab=()=>{const c=calc();Object.assign(inv,{no:$("iNo").value.trim()||inv.
   inv.client=inv.client||inv.bill.split("\n")[0]||"";return c};
 const saveInv=()=>{const c=grab();if(!c.items.length){$("invErr").textContent="Add at least one line with a description or rate.";return false}$("invErr").textContent="";
   const l=jget("adminInv",[]),n=l.findIndex(x=>x.id===inv.id);n>-1?l[n]=inv:l.push(inv);jset("adminInv",l);jset("adminInvSet",{from:inv.from,logo:inv.logo,notes:inv.notes});api("invSet",{set:{from:inv.from,logo:inv.logo,notes:inv.notes}}).catch(()=>{});saveRemote(inv);return true};
-const invHTML=d=>{const br=t=>esc(t).replace(/\n/g,"<br>"),dt=t=>t?long(parseDay(t)):"";
+const invHTML=d=>{const br=t=>esc(t).replace(/\n/g,"<br>"),dt=t=>t?long(parseDay(t)):"",lg=safeLogo(d.logo);
   return'<!doctype html><meta charset="utf-8"><title>Invoice '+esc(d.no)+'</title><style>@page{margin:16mm}body{font:14px/1.5 Helvetica,Arial,sans-serif;color:#15140F;margin:0}.t{display:flex;justify-content:space-between;align-items:flex-start;gap:24px}h1{font:300 40px Georgia,serif;letter-spacing:.04em;margin:0}img{max-height:70px;max-width:200px}.g{display:flex;justify-content:space-between;gap:24px;margin:28px 0}.g small{display:block;color:#7a756a;text-transform:uppercase;letter-spacing:.1em;font-size:10px;margin-bottom:4px}table{width:100%;border-collapse:collapse}th{text-align:left;font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:#7a756a;border-bottom:1px solid #15140F;padding:8px 0}td{padding:10px 0;border-bottom:1px solid #e7e3da}.r{text-align:right}.s{margin:18px 0 0 auto;width:260px}.s div{display:flex;justify-content:space-between;padding:3px 0}.s .z{border-top:1px solid #15140F;margin-top:6px;padding-top:8px;font:20px Georgia,serif}.n{margin-top:36px;color:#4a463e;white-space:pre-wrap}</style>'
-  +'<div class="t"><div>'+(d.logo?'<img src="'+d.logo+'">':'<b style="font:22px Georgia,serif">'+esc((d.from||"").split("\n")[0])+'</b>')+'<p>'+br(d.from)+'</p></div><div class="r"><h1>INVOICE</h1><b>'+esc(d.no)+'</b></div></div>'
+  +'<div class="t"><div>'+(lg?'<img src="'+esc(lg)+'" alt="">':'<b style="font:22px Georgia,serif">'+esc((d.from||"").split("\n")[0])+'</b>')+'<p>'+br(d.from)+'</p></div><div class="r"><h1>INVOICE</h1><b>'+esc(d.no)+'</b></div></div>'
   +'<div class="g"><div><small>Bill to</small>'+br(d.bill)+'</div><div class="r"><small>Date</small>'+esc(dt(d.date))+'</div></div>'
   +'<table><tr><th>Description</th><th class="r">Qty</th><th class="r">Rate</th><th class="r">Amount</th></tr>'+d.items.map(x=>'<tr><td>'+esc(x.d)+'</td><td class="r">'+x.q+'</td><td class="r">'+esc(money(x.r))+'</td><td class="r">'+esc(money(x.q*x.r))+'</td></tr>').join("")+'</table>'
   +'<div class="s"><div class="z"><span>Total</span><span>'+esc(money(d.total))+'</span></div></div>'

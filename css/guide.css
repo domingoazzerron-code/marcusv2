@@ -7,3 +7,6 @@ footer a{display:inline-block;padding:.55rem .2rem}
 @media(max-width:380px){.bar{gap:.5rem}.bar-r{gap:.5rem}.bar-r a{font-size:.8125rem}.wm{height:2rem}}
 footer a{display:inline-flex;align-items:center;min-height:44px}
 .theme{flex:none}
+.skip{position:absolute;left:1rem;top:-4rem;background:var(--ink);color:var(--bg);padding:.6rem 1rem;border-radius:8px;z-index:40;text-decoration:none}
+.skip:focus{top:1rem}
+
