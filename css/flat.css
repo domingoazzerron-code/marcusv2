@@ -1,0 +1,24 @@
+/* flat.css: flat reviews, FAQ, About and workflow. Delete this file and its <link> to undo. */
+/* reviews */
+html body .words,html body .words .rev{background:none;color:var(--ink);border-radius:0;box-shadow:none}
+html body .words h2{color:var(--ink)}
+html body .words .q3{display:grid;grid-template-columns:1fr;gap:0;max-width:44rem;margin-inline:0;padding:0}
+html body .words .q3-i{background:none;border:0;border-radius:0;box-shadow:none;padding:1.4rem 0;margin:0;color:var(--ink);translate:none}
+html body .words .q3-i+.q3-i{border-top:1px solid var(--line)}
+html body .words .q3-mk,html body .words .q3-av{display:none}
+html body .words blockquote{margin:0 0 .6rem;padding:0;color:var(--ink);font-size:1.2rem;line-height:1.5}
+html body .words .q3-who{margin:0;color:var(--muted)}
+html body .words .q3-nm{display:flex;flex-wrap:wrap;gap:.5rem;align-items:baseline;font-size:.875rem}
+html body .words .q3-nm b{color:var(--ink)}
+html body .words .q3-nm span{color:var(--muted)}
+/* FAQ */
+html body .faq details{background:none;border-radius:0;padding:0;margin:0;border-bottom:1px solid var(--line)}
+html body .faq.short .faq-stage+.faq-stage{display:none}
+html body .faq-more{margin-top:1.25rem;padding:.7rem 0;background:none;border:0;color:var(--ink);font:inherit;font-weight:600;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+/* About */
+html body .abx{background:none}
+/* workflow step 05 */
+html body .wf li.wf-ok{background:none;border-radius:0;padding-inline:0;margin-inline:0;border-top:1px solid var(--line)}
+/* senior editor card without a photo */
+.abx-ph-empty .abx-mark{width:62%;height:auto;margin-top:-18%;color:rgba(255,255,255,.3)}
+html body .words .q3 .q3-i{padding-inline:0;margin-inline:0;border-radius:0}
