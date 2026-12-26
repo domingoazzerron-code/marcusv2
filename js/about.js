@@ -19,7 +19,7 @@
   /* ---------- count-up ---------- */
   var counters = [].slice.call(sec.querySelectorAll("[data-count]"));
   function count(el) {
-    var to = parseFloat(el.getAttribute("data-count")) || 0, t0 = 0, dur = 1500;
+    var to = parseFloat(el.getAttribute("data-count")) || 0, t0 = 0, dur = 900;
     function step(t) {
       if (!t0) t0 = t;
       var p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 4);

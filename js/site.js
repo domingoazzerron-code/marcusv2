@@ -176,7 +176,8 @@ const personal=()=>{const u=new URL("project-details.html",location.href),q=new 
 const home=()=>{msg.classList.remove("at");msg.textContent="";$("srow").before(msg)};
 const fixed=()=>{if(msg.textContent)home()};
 f.addEventListener("input",fixed);f.addEventListener("change",fixed);enterMovesOn(f);
-show($("bn").value.trim()||$("be").value.trim()?last:0);eq();addEventListener("resize",eq);addEventListener("load",eq);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(eq);
+/* arriving with a topic already chosen (from Pricing) starts at the next question */
+show($("bn").value.trim()||$("be").value.trim()?last:$("bs").value?1:0);eq();addEventListener("resize",eq);addEventListener("load",eq);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(eq);
 /* Thank-you pop-up, shown only after the form service confirms the brief was received */
 const pop=$("bdone");
 const thanks=(who,mail)=>{if(!pop||!pop.showModal)return;$("bdt").textContent="Thank you, "+who+"!";$("bde").textContent=mail;pop.showModal();pop.scrollTop=0};

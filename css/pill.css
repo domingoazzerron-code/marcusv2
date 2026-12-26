@@ -18,14 +18,21 @@
   .pill-sec::after{content:"";flex:none;width:5px;height:5px;border:solid currentColor;border-width:0 1.5px 1.5px 0;rotate:45deg;translate:0 -2px}
   .pill>.pill-sec[aria-expanded="true"]::after{rotate:225deg;translate:0 1px}
   .pill>.pill-theme{width:40px}.pill>.pill-theme svg{width:16px;height:16px;fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round}
-  .pill-scrim.on{display:block;position:fixed;inset:0;z-index:55;background:color-mix(in srgb,var(--bg) 55%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+  .pill-scrim.on{display:block;position:fixed;inset:0;z-index:55;background:color-mix(in srgb,var(--bg) 55%,transparent);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);animation:pill-fade .2s ease both}
   .pill-menu.on{display:flex;flex-direction:column;position:fixed;z-index:60;left:50%;top:calc(env(safe-area-inset-top) + 56px);translate:-50% 0;width:200px;max-height:70vh;overflow:auto;
     padding:6px;border-radius:16px;background:var(--card);border:1px solid color-mix(in srgb,var(--ink) 12%,transparent)}
   .pill-menu a{display:flex;justify-content:space-between;align-items:center;padding:11px 12px;border-radius:10px;color:var(--ink);text-decoration:none;font-size:.9rem}
   .pill-menu a[aria-current]{background:color-mix(in srgb,var(--ink) 8%,transparent)}
   .pill-menu a[aria-current]::after{content:"";width:5px;height:5px;border-radius:50%;background:currentColor}
   .pill-menu hr{width:100%;border:0;border-top:1px solid color-mix(in srgb,var(--ink) 12%,transparent);margin:5px 0}
+  .pill-menu.on{animation:pill-drop .22s cubic-bezier(.22,.8,.24,1) both;transform-origin:50% 0}
+  .pill-more{display:block;text-align:left;padding:11px 12px;border:0;background:none;color:var(--ink);font:inherit;font-size:.9rem;cursor:pointer}
+  html.sb-lock .pill{visibility:hidden;opacity:0}
+  html body main section[id],html body main [id].abx{scroll-margin-top:calc(env(safe-area-inset-top) + 56px)}
+  html.pilled body .pf-jump{top:calc(env(safe-area-inset-top) + 58px)!important}
   /* quieter type */
   html body main h2{font-size:1.6rem;line-height:1.2}
 }
-@media (prefers-reduced-motion:reduce){.pill,html body header.site{transition:none!important}}
+@keyframes pill-fade{from{opacity:0}}
+@keyframes pill-drop{from{opacity:0;scale:.95;translate:-50% -6px}}
+@media (prefers-reduced-motion:reduce){.pill,html body header.site{transition:none!important}.pill-menu.on,.pill-scrim.on{animation:none!important}}
