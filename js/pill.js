@@ -16,7 +16,7 @@ brand.setAttribute("aria-label","Back to top");
 var wm=head.querySelector(".wm");if(wm){var c=wm.cloneNode(true);[].forEach.call(c.querySelectorAll("[id]"),function(n){n.removeAttribute("id")});brand.appendChild(c)}else brand.textContent="MWS";
 btn.setAttribute("aria-expanded","false");btn.appendChild(label);
 tb.setAttribute("aria-label","Switch light or dark mode");
-tb.innerHTML='<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.500 17.500L19 19M19 5l-1.500 1.500M6.500 17.500L5 19"/></svg>';
+tb.innerHTML='<svg class="moon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg><svg class="sun" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.500 17.500L19 19M19 5l-1.500 1.500M6.500 17.500L5 19"/></svg>';
 menu.setAttribute("role","navigation");menu.setAttribute("aria-label","Sections and pages");
 var link=function(href,text,key){var a=D.createElement("a");a.href=href;a.textContent=text;a.dataset.k=key;menu.appendChild(a)};
 secs.forEach(function(s){link("#"+s[0],s[1],s[0])});

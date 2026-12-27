@@ -18,6 +18,7 @@
   .pill-sec::after{content:"";flex:none;width:5px;height:5px;border:solid currentColor;border-width:0 1.5px 1.5px 0;rotate:45deg;translate:0 -2px}
   .pill>.pill-sec[aria-expanded="true"]::after{rotate:225deg;translate:0 1px}
   .pill>.pill-theme{width:40px}.pill>.pill-theme svg{width:16px;height:16px;fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round}
+  .pill-theme .sun,:root[data-theme="dark"] .pill-theme .moon{display:none}:root[data-theme="dark"] .pill-theme .sun{display:block}
   .pill-scrim.on{display:block;position:fixed;inset:0;z-index:55;background:color-mix(in srgb,var(--bg) 55%,transparent);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);animation:pill-fade .2s ease both}
   .pill-menu.on{display:flex;flex-direction:column;position:fixed;z-index:60;left:50%;top:calc(env(safe-area-inset-top) + 56px);translate:-50% 0;width:200px;max-height:70vh;overflow:auto;
     padding:6px;border-radius:16px;background:var(--card);border:1px solid color-mix(in srgb,var(--ink) 12%,transparent)}
