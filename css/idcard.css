@@ -1,0 +1,16 @@
+/* Team ID cards on lanyards. Flat: no glow, no gradients. */
+.idc{list-style:none;margin:0 calc(-1 * var(--abx-pad,0px));padding:0 var(--abx-pad,0px) 1rem;display:grid;gap:3rem;overflow-x:clip}
+.idc-m{display:flex;flex-direction:column;align-items:center;min-width:0;border-top:2px solid color-mix(in srgb,var(--ink) 18%,transparent)}
+.idc-hang{width:min(100%,17rem);display:flex;flex-direction:column;align-items:center;transform-origin:50% 0;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.idc-hang:active{cursor:grabbing}
+.idc-strap{width:7.5rem;height:5.25rem;display:block;fill:none;stroke:color-mix(in srgb,var(--ink) 82%,var(--bg));stroke-width:11}
+.idc-clip{width:1.5rem;height:1.75rem;margin-top:-.45rem;border-radius:4px;background:#8d8d89;position:relative;z-index:2}
+.idc-card{width:100%;margin:-.7rem 0 0;padding:.8rem .8rem 1rem;box-sizing:border-box;text-align:center;border-radius:16px;background:var(--bg);border:1px solid color-mix(in srgb,var(--ink) 18%,transparent)}
+.idc-slot{display:block;width:3rem;height:.5rem;margin:0 auto .75rem;border-radius:99px;background:color-mix(in srgb,var(--ink) 22%,transparent)}
+.idc-co{margin:0 0 .7rem;font:600 .8125rem/1.3 var(--f-body);color:var(--ink)}
+.idc-card img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 24%;border-radius:8px;pointer-events:none}
+.idc-card figcaption{display:flex;flex-direction:column;gap:.2rem;margin-top:.85rem;color:var(--ink)}
+.idc-card b{font:600 1.25rem/1.2 var(--f-body);letter-spacing:-.02em}
+.idc-card i{font:400 .9375rem/1.3 var(--f-body);color:var(--muted)}
+.idc-bio{margin:1.5rem auto 0;max-width:32ch;text-align:center;color:var(--muted);font-size:.9375rem;line-height:1.65}
+@media (min-width:800px){.idc{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1rem,2.5vw,2rem)}.idc-hang{width:min(86%,17rem)}}
