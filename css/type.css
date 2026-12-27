@@ -75,3 +75,7 @@ html body .bp-time{font-size:.875rem;margin:.75rem 0;opacity:.85}
 .bp-test h2{margin:0 0 .25rem;font:400 1.25rem/1.3 var(--f-display)}
 .bp-test p{margin:0;font-size:.875rem;color:var(--muted)}
 html body .bp-test .btn{background:transparent;color:var(--ink);border:1px solid var(--line)}
+
+/* Tweaks: easier tap targets, tidier hero promises */
+html body .s-test a,html body .m-test a,html body .faq-cta{display:inline-block;padding-block:12px}
+@media (min-width:900px){.s-promise{flex-wrap:wrap;max-width:none;column-gap:22px}.s-promise li{white-space:nowrap}}
