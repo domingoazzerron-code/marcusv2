@@ -304,3 +304,8 @@ show(start);try{if(localStorage.getItem(KEY))save()}catch(e){}})();
   }
 
 })();
+
+/* Manila clock */
+(()=>{const el=document.getElementById("mnl");if(!el)return;
+const draw=()=>{el.textContent="Manila time now: "+new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Manila",weekday:"short",hour:"numeric",minute:"2-digit"}).format(new Date())+" (UTC+8)";el.hidden=false};
+draw();setInterval(()=>{if(!document.hidden)draw()},10000);document.addEventListener("visibilitychange",draw)})();

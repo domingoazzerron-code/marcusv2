@@ -77,11 +77,18 @@ aside.innerHTML=
   '<div class="sb-lbl" aria-hidden="true"><span>Sections</span></div>'+
   sections.map(function(s){return '<a class="sb-i" data-sec="'+s.id+'" href="'+sec(s.id)+'" data-tip="'+s.l+'"><span class="sb-ic">'+svg(s.k)+'</span><span class="sb-tx">'+s.l+'</span></a>'}).join("")+
  '</div>'+
+ '<div class="sb-clock" id="sbClock"><b id="sbTime"></b> <span>Manila</span></div>'+
  '<div class="sb-ft">'+
   '<button class="sb-btn sb-theme" id="sbTheme" type="button" aria-label="Switch to dark mode" data-tip="Toggle theme" data-tip-always>'+svg("moon","moon")+svg("sun","sun")+'</button>'+
   '<button class="sb-btn sb-snd" id="sbSnd" type="button" aria-pressed="true" aria-label="Turn sounds off" data-tip="Sounds" data-tip-always>'+svg("on","on")+svg("off","off")+'</button>'+
  '</div>';
 var sk=D.body.querySelector("a.skip");D.body.insertBefore(aside,sk?sk.nextSibling:D.body.firstChild);
+
+/* ---- Manila clock ---- */
+var fmt=new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Manila",hour:"numeric",minute:"2-digit"});
+var tick=function(){D.getElementById("sbTime").textContent=fmt.format(new Date())};
+tick();setInterval(function(){if(!D.hidden)tick()},10000);
+D.addEventListener("visibilitychange",tick);
 
 var tip=D.createElement("div");tip.className="sb-tip";tip.setAttribute("aria-hidden","true");D.body.appendChild(tip);
 

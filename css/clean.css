@@ -265,3 +265,5 @@ html body .abx{background:var(--card)}
 /* smallest text up to a readable floor */
 html body .wf-pill,html body .abx-fn,html body .abx-how,html body .f-h,html body kbd,html body .mic-lang,html body .bp-badge,html body .bp-fine,html body .bp-save{font-size:.8125rem}
 html body .words .wrap{padding-inline:clamp(1.25rem,3vw,2.5rem)}
+
+html body .chead .mnl{margin:.75rem 0 0;font-size:.875rem;color:var(--muted)}
