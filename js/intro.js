@@ -16,7 +16,7 @@ document.head.appendChild(css);
 var el=document.createElement("div");el.id="intro";el.setAttribute("role","dialog");el.setAttribute("aria-modal","true");el.setAttribute("aria-label","Intro video");
 el.innerHTML='<div class="i-top"><button type="button" class="i-skip">Skip intro</button></div><video muted playsinline preload="auto" aria-label="Marcus Wedding Studio: wedding video editing for videographers"></video><div class="i-row"><button type="button" class="i-snd"></button><button type="button" class="i-go">enter site</button><a href="contact.html">work with me</a></div>';
 var v=el.querySelector("video"),snd=el.querySelector(".i-snd"),done=false,timer;
-v.muted=true;v.src="video/promo-"+(tall?"vertical":"wide")+".mp4";
+v.muted=true;v.src="video/promo-"+(tall?"vertical":"wide")+".mp4?v=20261227b";
 function seen(){try{localStorage.setItem(KEY,"1")}catch(e){}}
 function close(){if(done)return;done=true;clearTimeout(timer);seen();v.pause();el.classList.add("out");root.classList.remove("intro-on");
  [].forEach.call(document.body.children,function(n){n.inert=false});removeEventListener("keydown",key);
