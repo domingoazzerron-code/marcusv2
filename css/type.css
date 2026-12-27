@@ -15,3 +15,7 @@ html body .eyebrow,html body .qz .pp p,html body .pf-grid .film .pf-badge,html b
 @media (max-width:1023px){html body .words,html body .abx{margin-inline:0;border-radius:0}}
 html body .words .wrap{padding-inline:max(1.25rem,env(safe-area-inset-left,0px))}
 html body .pf-pill{border-radius:999px}
+/* 6. Square corners instead of pills and circles */
+html body :is(.btn,.ai-fab,.menu,.theme,.sb-btn,.sb-cta,.sb-i,.pill,.pf-pill,.bp-sel,.bp-bar,.bp-go,.fbtn,.chip,.pbox .ctl>button,.stage .btn,.dtxt button,.chk label){border-radius:10px!important}
+html body :is(.pill>*,.pf-badge,.bp-badge,.bp-save,.bp-nb,.bp-chips li,.bp-deal span,.abx-tags li,.gtag,.mic-lang,.ts-n,.ts-nm,.ts-ic,.promise li,.peek .badge,.pex,.stp-time,.rc,.ni .ct,.ps .pr){border-radius:8px!important}
+html body a.btn.ghost[href="#work"]{border-radius:0!important}
