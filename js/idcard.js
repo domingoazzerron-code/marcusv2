@@ -1,10 +1,30 @@
-/* Lanyard swing: each card is a damped pendulum. It swings in once, on tap, on drag and a little on scroll.
-   With "reduce motion" the cards hang still. */
+/* Team ID cards stacked on one lanyard. Tap the card (or a name) to bring the next one forward.
+   The lanyard is a damped pendulum; with "reduce motion" it hangs still. */
 (function () {
   "use strict";
-  var els = [].slice.call(document.querySelectorAll(".idc-hang"));
-  if (!els.length || !("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion:reduce)").matches) return;
-  var MAX = 11, K = 14, DAMP = 1.6, raf = 0, last = 0;
+  var root = document.querySelector(".idc");
+  if (!root) return;
+  var reduce = matchMedia("(prefers-reduced-motion:reduce)").matches;
+  var deck = [].slice.call(root.querySelectorAll(".idc-card")), tabs = [].slice.call(root.querySelectorAll(".idc-tabs button"));
+  var bio = root.querySelector(".idc-bio"), front = 0;
+  root.classList.add("idc-js");
+  function show(i) {
+    var old = front; front = (i + deck.length) % deck.length;
+    deck.forEach(function (c, k) {
+      c.setAttribute("data-pos", (k - front + deck.length) % deck.length);
+      c.setAttribute("aria-hidden", k === front ? "false" : "true");
+      c.classList.remove("idc-out");
+    });
+    if (old !== front && !reduce) { void deck[old].offsetWidth; deck[old].classList.add("idc-out"); }
+    tabs.forEach(function (b, k) { b.setAttribute("aria-pressed", String(k === front)); });
+    bio.textContent = deck[front].querySelector(".idc-txt").textContent;
+  }
+  show(0);
+  var els = [root.querySelector(".idc-hang")];
+  tabs.forEach(function (b, k) { b.addEventListener("click", function () { if (k === front) return; show(k); kick(); }); });
+  root.querySelector(".idc-stack").addEventListener("click", function () { if (!cards[0].moved) { show(front + 1); kick(); } });
+  function kick() { if (!reduce) { cards[0].v += cards[0].a > 0 ? -16 : 16; wake(); } }
+  var MAX = 9, K = 14, DAMP = 1.6, raf = 0, last = 0;
   var cards = els.map(function (el) { return { el: el, a: 0, v: 0, seen: false, vis: false, drag: false, moved: false }; });
   function clamp(v, m) { return Math.max(-m, Math.min(m, v)); }
   function draw(c) { c.el.style.transform = c.a ? "rotate(" + c.a.toFixed(3) + "deg)" : ""; }
@@ -21,6 +41,7 @@
     });
     if (busy) raf = requestAnimationFrame(step);
   }
+  if (reduce || !("IntersectionObserver" in window)) return;
   var io = new IntersectionObserver(function (es) {
     es.forEach(function (e) {
       cards.forEach(function (c, i) {
@@ -57,7 +78,6 @@
     function end(e) {
       if (e.pointerId !== id) return;
       id = null;
-      if (e.type === "pointerup" && !c.moved) c.v += c.a > 0 ? -28 : 28;
       c.drag = false; wake();
     }
     c.el.addEventListener("pointerup", end);
