@@ -11,3 +11,7 @@ html body .bp-h,html body .pgk-h,html body .bp-lab,html body .bp-chips li{line-h
 html body .eyebrow,html body .qz .pp p,html body .pf-grid .film .pf-badge,html body .bp-cost i,html body .bp-price i,html body .bp-main em,html body .bp-chips li,html body .bp-bar small,html body .ts-n,html body .gtag,html body .ts-cnt,html body .sb-i kbd{font-size:max(13px,.8125rem)}
 /* 4. Phones and landscape phones: the chat button is an icon, so it covers less of the page */
 @media (max-width:899px),(max-height:500px){html body .ai-fab .ai-fab-t{display:none}html body .ai-fab{width:48px;height:48px;min-width:0;padding:0;justify-content:center;border-radius:50%}}
+/* 5. One left edge for every section, and one button shape */
+@media (max-width:1023px){html body .words,html body .abx{margin-inline:0;border-radius:0}}
+html body .words .wrap{padding-inline:max(1.25rem,env(safe-area-inset-left,0px))}
+html body .pf-pill{border-radius:999px}
