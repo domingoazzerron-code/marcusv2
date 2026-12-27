@@ -180,3 +180,6 @@ if(th){const ic='<svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d=
  if(r){const pf=$("prefs");if(pf)pf.appendChild(r);else nv.insertBefore(r,nv.querySelector("a:last-child")||null)}
  [b,r].forEach(x=>x&&x.addEventListener("click",()=>{set(!on);if(on&&window.SFX)SFX.play("toggleOn")}))}
 })();
+
+/* Back to top */
+(()=>{const b=document.getElementById("top");if(b)b.addEventListener("click",()=>scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"}))})();

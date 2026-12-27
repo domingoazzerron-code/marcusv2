@@ -77,10 +77,10 @@ aside.innerHTML=
   '<div class="sb-lbl" aria-hidden="true"><span>Sections</span></div>'+
   sections.map(function(s){return '<a class="sb-i" data-sec="'+s.id+'" href="'+sec(s.id)+'" data-tip="'+s.l+'"><span class="sb-ic">'+svg(s.k)+'</span><span class="sb-tx">'+s.l+'</span></a>'}).join("")+
  '</div>'+
- '<div class="sb-clock" id="sbClock"><b id="sbTime"></b> <span>Manila</span></div>'+
  '<div class="sb-ft">'+
   '<button class="sb-btn sb-theme" id="sbTheme" type="button" aria-label="Switch to dark mode" data-tip="Toggle theme" data-tip-always>'+svg("moon","moon")+svg("sun","sun")+'</button>'+
   '<button class="sb-btn sb-snd" id="sbSnd" type="button" aria-pressed="true" aria-label="Turn sounds off" data-tip="Sounds" data-tip-always>'+svg("on","on")+svg("off","off")+'</button>'+
+ '<div class="sb-clock" id="sbClock"><b id="sbTime"></b> <span>Manila</span></div>'+
  '</div>';
 var sk=D.body.querySelector("a.skip");D.body.insertBefore(aside,sk?sk.nextSibling:D.body.firstChild);
 

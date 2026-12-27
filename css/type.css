@@ -19,3 +19,22 @@ html body .pf-pill{border-radius:10px}
 html body :is(.btn,.ai-fab,.menu,.theme,.sb-btn,.sb-cta,.sb-i,.pill,.pf-pill,.bp-sel,.bp-bar,.bp-go,.fbtn,.chip,.pbox .ctl>button,.stage .btn,.dtxt button,.chk label){border-radius:10px!important}
 html body :is(.pill>*,.pf-badge,.bp-badge,.bp-save,.bp-nb,.bp-chips li,.bp-deal span,.abx-tags li,.gtag,.mic-lang,.ts-n,.ts-nm,.ts-ic,.promise li,.peek .badge,.pex,.stp-time,.rc,.ni .ct,.ps .pr){border-radius:10px!important}
 html body a.btn.ghost[href="#work"]{border-radius:0!important}
+
+/* Stats: two numbers, two columns */
+html body .abx-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+/* Reviews: three across on wide screens */
+@media(min-width:1024px){html body .words .q3{grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem;max-width:none}
+html body .words .q3 .q3-i{border-top:1px solid var(--line);justify-content:space-between}}
+/* Playlist: straight marker instead of the curved inset shadow */
+html body .wqi{position:relative}
+html body .wqi.on{box-shadow:none}
+html body .wqi.on::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:3px;background:var(--ink)}
+@media(max-width:899px){html body .wqi.on::before{left:12px;right:12px;top:auto;bottom:0;width:auto;height:3px}}
+/* Chat button: smaller on phones, with room under the footer and above the estimate bar */
+@media(max-width:760px){html body .ai-fab{width:44px;height:44px}html.ai-fab-on body .f-base{padding-bottom:4.5rem}
+html.bp-bar-on body .ai-fab{bottom:calc(6rem + env(safe-area-inset-bottom,0px))}}
+/* Back to top, stacked above the chat button */
+html body button.top{display:block!important;border-radius:10px}
+html.ai-fab-on body .top{bottom:calc(5.25rem + env(safe-area-inset-bottom,0px))!important}
+html.bp-bar-on.ai-fab-on body .top{bottom:calc(9.75rem + env(safe-area-inset-bottom,0px))!important}
+@media(max-width:760px){html body .top{width:44px;height:44px;right:.75rem}html.ai-fab-on body .top{bottom:calc(4.5rem + env(safe-area-inset-bottom,0px))!important}html.bp-bar-on.ai-fab-on body .top{bottom:calc(9.5rem + env(safe-area-inset-bottom,0px))!important}}

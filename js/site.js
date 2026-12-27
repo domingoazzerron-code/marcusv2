@@ -309,3 +309,6 @@ show(start);try{if(localStorage.getItem(KEY))save()}catch(e){}})();
 (()=>{const el=document.getElementById("mnl");if(!el)return;
 const draw=()=>{el.textContent="Manila time now: "+new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Manila",weekday:"short",hour:"numeric",minute:"2-digit"}).format(new Date())+" (UTC+8)";el.hidden=false};
 draw();setInterval(()=>{if(!document.hidden)draw()},10000);document.addEventListener("visibilitychange",draw)})();
+
+/* Back to top */
+(()=>{const b=document.getElementById("top");if(!b)return;const t=()=>b.classList.toggle("show",scrollY>600);addEventListener("scroll",t,{passive:true});t();b.addEventListener("click",()=>scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"}))})();
