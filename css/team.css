@@ -1,0 +1,25 @@
+/* Team: pick a person. The chosen portrait is in colour with a frame, the others are dimmed. */
+.tm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.6rem .75rem}
+.tm-list{display:contents;list-style:none;margin:0;padding:0}
+.tm-m{position:relative;min-width:0}
+.tm-ph{aspect-ratio:4/5;overflow:hidden;background:color-mix(in srgb,var(--ink) 7%,var(--bg))}
+.tm-ph img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 24%;max-width:none;animation:none!important;transition:filter .35s var(--ease),opacity .35s var(--ease)}
+.tm-name{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .45rem;margin:.65rem 0 0;color:var(--ink)}
+.tm-name b{font:400 1.2rem/1.3 var(--f-display)}
+.tm-no{font:600 .8125rem var(--f-body);color:var(--muted)}
+.tm-role{margin:.1rem 0 0;font-size:.875rem;color:var(--muted)}
+.tm-txt{margin:.4rem 0 0;font-size:.875rem;color:var(--muted)}
+.tm-bio{align-self:start;border-top:1px solid color-mix(in srgb,var(--ink) 30%,transparent);padding-top:.75rem}
+.tm-bio p{margin:.5rem 0 .9rem;font-size:.9375rem;line-height:1.6;color:var(--ink)}
+.tm-bio small{font-size:.8125rem;color:var(--muted)}
+.tm-bio[hidden]{display:none}
+.tm-pick{position:absolute;inset:0;width:100%;border:0;padding:0;background:none;cursor:pointer}
+.tm-pick:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.tm-js .tm-txt{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.tm-js .tm-ph img{filter:grayscale(1);opacity:.5}
+.tm-js .tm-m:not(.on):hover .tm-ph img{opacity:.75}
+.tm-js .tm-m.on .tm-ph img{filter:none;opacity:1}
+.tm-js .tm-m.on .tm-ph{outline:2px solid var(--ink);outline-offset:-2px;position:relative}
+.tm-js .tm-m.on .tm-ph::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 2px var(--ink)}
+@media (min-width:800px){.tm{grid-template-columns:repeat(4,minmax(0,1fr));gap:1.25rem}}
+@media (prefers-reduced-motion:reduce){.tm-ph img{transition:none}}
