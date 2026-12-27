@@ -14,6 +14,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300..600&family=Hanken+Grotesk:wght@400;500;600&display=swap">
 <script>try{var t=localStorage.getItem("adminTheme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="manifest" href="admin.webmanifest">
+<link rel="apple-touch-icon" href="images/admin/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Marcus Admin">
 <style>
 :root{--bg:#f7f7f5;--card:#fff;--ink:#161615;--muted:#6b6b66;--line:#e5e5e0;--hover:#efefeb;--ok:#1f7a4d;--warn:#94620a;--bad:#b3362a;--info:#2a5fa8;color-scheme:light}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f0f0f;--card:#181818;--ink:#f1f1ee;--muted:#999993;--line:#2a2a29;--hover:#222221;--ok:#5cc391;--warn:#dcab55;--bad:#ef8477;--info:#82b0ee;color-scheme:dark}}
@@ -159,6 +164,8 @@ input[type=checkbox]{width:17px;height:17px;accent-color:var(--ink)}
 .pop-m button{display:flex;align-items:center;gap:10px;border-radius:8px}.pop-m button svg{width:17px;height:17px;color:var(--muted)}
 .kc,.msg,.col{border-radius:12px}dialog{border-radius:16px}.toast{border-radius:10px}
 .sk{background:var(--hover);border-radius:10px;margin-bottom:6px}
+.ni{font-size:12px}
+.empty .btn{margin-top:14px}
 </style>
 <link rel="stylesheet" href="css/type.css?v=20261227f">
 </head>
@@ -276,7 +283,7 @@ let tok="",items=[],ver="0",tab="home",fStatus="all",fType="main",fQ="",fSort="n
 /* ---------- API ---------- */
 const api=async(action,extra)=>{
   if(!EP)throw new Error("inquiryEndpoint is empty in js/config.js");
-  const r=await fetch(EP,{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+tok},body:JSON.stringify({action,...extra})});
+  let r;try{r=await fetch(EP,{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+tok},body:JSON.stringify({action,...extra})})}catch(x){throw new Error(navigator.onLine===false?"You're offline. Connect to the internet and try again.":"Couldn't connect. Check your internet and try again.")}
   const j=await r.json().catch(()=>({}));
   if(!r.ok){const e=new Error(j.error||("Error "+r.status));e.status=r.status;throw e}
   return j};
@@ -344,7 +351,8 @@ const start=async()=>{
   $("login").hidden=true;$("app").hidden=false;
   api("tplGet").then(r=>{if(r.list&&r.list.length){localStorage.setItem("adminTpl",JSON.stringify(r.list))}else{const l=localStorage.getItem("adminTpl");if(l)api("tplSet",{list:JSON.parse(l)}).catch(()=>{})}}).catch(()=>{});
   $("list").innerHTML='<div class="sk"></div><div class="sk"></div><div class="sk"></div>';
-  try{await load(true)}catch(e){if(e.status===401||e.status===429){try{localStorage.removeItem("adminTok");sessionStorage.removeItem("adminTok")}catch(x){}showLogin(e.message)}else{$("list").innerHTML='<div class="empty">Could not reach the inquiry Worker.<br>'+esc(e.message)+'</div>'}return}
+  try{await load(true)}catch(e){if(e.status===401||e.status===429){try{localStorage.removeItem("adminTok");sessionStorage.removeItem("adminTok")}catch(x){}showLogin(e.message)}else{const h='<div class="empty">'+esc(e.message)+'<br><button type="button" class="btn" data-retry>Try again</button></div>';$("list").innerHTML=h;$("home").innerHTML=h;failed=true}return}
+  failed=false;
   clearInterval(timer);timer=setInterval(poll,30000)};
 $("lf").addEventListener("submit",async e=>{e.preventDefault();tok=$("pw").value.trim();if(!tok)return;
   $("lbtn").disabled=true;$("lerr").textContent="";
@@ -360,6 +368,9 @@ const load=async(quiet)=>{
     if(!first&&!quiet){const fresh=r.items.filter(i=>isMain(i)&&i.st==="new"&&!before.has(i.k));if(fresh.length)toast(fresh.length+" new "+(fresh.length>1?"inquiries":"inquiry")+" just came in")}
     items=r.items;ver=r.v;first=false;render();stamp()}
   finally{}};
+let failed=false;
+document.addEventListener("click",e=>{if(e.target.closest("[data-retry]"))start()});
+addEventListener("online",()=>{if(failed&&tok)start()});
 /* Don't redraw while you're typing in an open inquiry or a dialog is open */
 const busy=()=>{const a=document.activeElement;return!!(a&&a.closest&&a.closest(".body,.pc"))||!!document.querySelector("dialog[open]")};
 const poll=async()=>{if(document.hidden||busy())return;try{const r=await api("ping");if(r.v!==ver){const before=new Set(items.map(i=>i.k));const j=await api("list");
@@ -571,8 +582,10 @@ $("csv").onclick=async()=>{const rows=pick(shown()),b=$("csv");if(!rows.length){
     const out=rows.map(i=>{const r=cache[i.k]||{},f=r.fields||{};
       return[when(i.ts),TY[i.ty]||i.ty,LBL[i.st]||i.st,i.src||(i.ty==="chat"?"Chat":"Website"),r.name||i.nm,r.email||i.em,f.phone,f.company||f["Studio or name"],i.tp||f.topic,i.ed||f["Edits wanted"],nice(wdOf(i)),nice(dlOf(i)),i.q>0?i.q:"",i.q>0?CUR:"",when(r.repliedAt||i.ra),f.message||f.question||(i.ty==="chat"?i.m:""),r.note,...extra.map(x=>f[x])]});
     const csv="﻿"+[head,...out].map(r=>r.map(cell).join(",")).join("\r\n");
-    const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));a.download="marcus-inquiries-"+dkey(Date.now())+".csv";
-    document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+    const fname="marcus-inquiries-"+dkey(Date.now())+".csv",file=new File([csv],fname,{type:"text/csv"});
+    let shared=false;
+    if((matchMedia("(display-mode:standalone)").matches||navigator.standalone)&&navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file]});shared=true}catch(x){if(x.name==="AbortError")return}}
+    if(!shared){const a=document.createElement("a");a.href=URL.createObjectURL(file);a.download=fname;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
     toast("Exported "+rows.length+" "+(rows.length===1?"inquiry":"inquiries"))}
   catch(err){toast(err.message)}
   finally{b.disabled=false;b.lastElementChild.textContent="Export leads"}};
@@ -711,7 +724,9 @@ const render=()=>{
   $("newdot").hidden=!n;$("newdot").textContent=n;document.title=(n?"("+n+") ":"")+"Admin | Marcus Wedding Studio";
   if(tab==="home")renderHome();else if(tab==="inq"){if(lview==="board")renderBoard();else renderList()}else if(tab==="prod"){if(pview==="cal")renderCal();else renderProd()}else renderMoney();
   const it=open&&items.find(x=>x.k===open);if(open&&!it)open=null;$("sheet").classList.toggle("on",!!open);document.body.classList.toggle("sheet-open",!!open);
-  if(it&&!wasOpen)$("sx").focus({preventScroll:true});wasOpen=!!it;
+  if(it&&!wasOpen){$("sx").focus({preventScroll:true});history.pushState({lead:1},"")}
+  else if(!it&&wasOpen&&history.state&&history.state.lead)history.back();
+  wasOpen=!!it;
   if(it){$("sh-n").textContent=it.ty==="chat"?"Chat question":(it.nm||it.em||"Unknown");$("sh-s").textContent=(LBL[it.st]||it.st)+" · "+(it.st==="new"?wait(it):ago(it.ts));fillBody(open)}};
 
 /* ---------- projects (after booking) ---------- */
@@ -757,6 +772,9 @@ $("cal").addEventListener("click",e=>{const c=e.target.closest("[data-c]");if(c)
 /* auto-lock after 30 minutes of no activity */
 let idleT;const idle=()=>{clearTimeout(idleT);idleT=setTimeout(()=>{if(tok){$("out").click();showLogin("Locked after 30 minutes of inactivity.")}},18e5)};
 ["pointerdown","keydown","scroll","visibilitychange"].forEach(ev=>addEventListener(ev,idle,{passive:true}));idle();
+
+addEventListener("popstate",()=>{if(open){open=null;render()}});
+if("serviceWorker" in navigator)navigator.serviceWorker.register("admin-sw.js",{scope:"./admin"}).catch(()=>{});
 
 /* ---------- boot ---------- */
 setTab("home");

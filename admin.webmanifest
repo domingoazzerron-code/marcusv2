@@ -1,0 +1,2 @@
+{"id":"./admin.html","name":"Marcus Admin","short_name":"Admin","start_url":"./admin.html","scope":"./admin","display":"standalone","background_color":"#F4F4F1","theme_color":"#F4F4F1",
+"icons":[{"src":"images/admin/icon-192.png","sizes":"192x192","type":"image/png","purpose":"any maskable"},{"src":"images/admin/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]}
