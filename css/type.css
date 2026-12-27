@@ -79,3 +79,15 @@ html body .bp-test .btn{background:transparent;color:var(--ink);border:1px solid
 /* Tweaks: easier tap targets, tidier hero promises */
 html body .s-test a,html body .m-test a,html body .faq-cta{display:inline-block;padding-block:12px}
 @media (min-width:900px){.s-promise{flex-wrap:wrap;max-width:none;column-gap:22px}.s-promise li{white-space:nowrap}}
+
+/* Motion polish: quick press feedback, one curve, no sluggish disclosures */
+@media (prefers-reduced-motion:no-preference){
+  html body :is(.btn,.sb-cta,.wa-fab,.ai-fab){transition:transform 160ms var(--ease-out,cubic-bezier(.23,1,.32,1)),background-color 200ms ease,color 200ms ease,border-color 200ms ease,opacity 200ms ease}
+  html body :is(.btn,.sb-cta,.wa-fab,.ai-fab):active{transform:scale(.97)}
+  html body .btn::after{transition:transform 160ms var(--ease-out,cubic-bezier(.23,1,.32,1))}
+  html body .faq details::details-content{transition:block-size 250ms var(--ease-out,cubic-bezier(.23,1,.32,1)),opacity 200ms ease,content-visibility 250ms allow-discrete}
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  html body .btn:hover::after{transform:translateX(3px)}
+}
+@media (prefers-reduced-motion:no-preference){ html body .stage .btn:active{transform:scale(.97)!important} }
