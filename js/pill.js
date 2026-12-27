@@ -32,7 +32,7 @@ var update=function(){
  if(on!==shown){shown=on;R.classList.toggle("pilled",on);if(!on)open(false)}
  var was=current;
  current=secs.length?secs[0][0]:(page?page[0]:"");
- var name=secs.length?secs[0][1]:(page?page[1]:here==="project-details"?"Project":here==="collab"?"Studios":"Menu");
+ var name=secs.length?secs[0][1]:(page?page[1]:here==="project-details"?"Project":here==="collab"?"Studios":/^(guides|how-)/.test(here)?"Guides":"Menu");
  secs.forEach(function(s){if(D.getElementById(s[0]).getBoundingClientRect().top<innerHeight*.35){current=s[0];name=s[1]}});
  if(current===was)return;
  label.textContent=name;
