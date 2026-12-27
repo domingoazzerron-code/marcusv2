@@ -38,3 +38,7 @@ html body button.top{display:block!important;border-radius:10px}
 html.ai-fab-on body .top{bottom:calc(5.25rem + env(safe-area-inset-bottom,0px))!important}
 html.bp-bar-on.ai-fab-on body .top{bottom:calc(9.75rem + env(safe-area-inset-bottom,0px))!important}
 @media(max-width:760px){html body .top{width:44px;height:44px;right:.75rem}html.ai-fab-on body .top{bottom:calc(4.5rem + env(safe-area-inset-bottom,0px))!important}html.bp-bar-on.ai-fab-on body .top{bottom:calc(9.5rem + env(safe-area-inset-bottom,0px))!important}}
+
+/* Recent work: crossfade between featured films */
+html body .wmain img.wfade{transition:opacity .45s var(--ease);pointer-events:none}
+html body .wmain img.wfade.out{opacity:0}

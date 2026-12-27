@@ -112,8 +112,9 @@ function showTip(el){
  if(!isCol()&&!el.hasAttribute("data-tip-always")&&el!==tg)return;
  tip.textContent=el.getAttribute("data-tip");
  var r=el.getBoundingClientRect();
- tip.style.left=(r.right+14)+"px";
- tip.style.top=(r.top+r.height/2-tip.offsetHeight/2)+"px";
+ var above=!isCol()&&el.classList.contains("sb-btn");
+ tip.style.left=(above?Math.max(8,r.left+r.width/2-tip.offsetWidth/2):r.right+14)+"px";
+ tip.style.top=(above?r.top-tip.offsetHeight-8:r.top+r.height/2-tip.offsetHeight/2)+"px";
  tip.classList.add("on");
 }
 function hideTip(){tip.classList.remove("on")}

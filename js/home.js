@@ -50,6 +50,9 @@ const items=[...q.children];items.forEach((b,i)=>thumb(list[i].v,b.querySelector
 let cur=-1;
 const set=(i,user)=>{if(i===cur)return;const f=list[i];cur=i;
  main.dataset.v=f.v;main.setAttribute("aria-label","Watch "+f.title+", "+f.type);
+ main.querySelectorAll(".wfade").forEach(x=>x.remove());
+ if(user&&!reduce){const old=img.cloneNode();old.removeAttribute("id");old.onerror=null;old.alt="";old.className="wfade";img.after(old);
+  const out=()=>{old.classList.add("out");setTimeout(()=>old.remove(),500)};img.addEventListener("load",out,{once:true});setTimeout(out,1500)}
  thumb(f.v,img);img.fetchPriority=i?"auto":"high";
  $("wmt").textContent=f.title+" · "+f.type;$("wms").textContent=f.meta||"";
  items.forEach((b,j)=>{b.classList.toggle("on",j===i);if(j===i)b.setAttribute("aria-current","true");else b.removeAttribute("aria-current")});
@@ -88,15 +91,6 @@ strip.addEventListener("animationend",e=>{if(!auto||e.animationName!=="stpfill")
 root.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse"){hov=true;sync()}});root.addEventListener("pointerleave",()=>{hov=false;sync()});
 if(window.IntersectionObserver)new IntersectionObserver(es=>{vis=es[0].isIntersecting;sync()},{threshold:.4}).observe(root);else{vis=true;sync()}})();
 
-/* Film hover preview: cycles YouTube's own frames while the pointer is over a card (mouse devices only) */
-(()=>{if(reduce||!matchMedia("(hover:hover) and (pointer:fine)").matches)return;
-const start=b=>{if(b._t)return;const img=b.querySelector("img");if(!img)return;
- let ov=b._ov;if(!ov){ov=b._ov=document.createElement("img");ov.className="pv";ov.alt="";ov.decoding="async";img.after(ov)}
- let i=0;const next=()=>{i=i%3+1;const u="https://img.youtube.com/vi/"+b.dataset.v+"/hq"+i+".jpg",t=new Image();t.onload=()=>{if(!b._t)return;ov.src=u;ov.classList.add("on")};t.src=u};
- b._t=setInterval(next,900);next()};
-const stop=b=>{clearInterval(b._t);b._t=0;if(b._ov)b._ov.classList.remove("on")};
-document.addEventListener("pointerover",e=>{const b=e.target.closest(".film[data-v]");if(b&&!b.contains(e.relatedTarget))start(b)});
-document.addEventListener("pointerout",e=>{const b=e.target.closest(".film[data-v]");if(b&&!b.contains(e.relatedTarget))stop(b)})})();
 /* Scroll progress */
 (()=>{const p=$("sprog"),d=document.documentElement;let t=0;const u=()=>{t=0;p.style.transform="scaleX("+Math.min(1,scrollY/Math.max(1,d.scrollHeight-innerHeight))+")"};addEventListener("scroll",()=>{t||(t=requestAnimationFrame(u))},{passive:!0});u();})();
 
