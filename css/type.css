@@ -2,8 +2,8 @@
 /* 1. No italics anywhere */
 *,*::before,*::after{font-style:normal!important}
 /* 2. Headings: looser tracking and leading, even line breaks */
-html body h1,html body h2,html body h3{letter-spacing:-.015em;text-wrap:balance}
-html body h1,html body h2{line-height:1.12}
+html body h1,html body h2,html body h3{letter-spacing:-.015em!important;text-wrap:balance}
+html body h1,html body h2{line-height:1.12!important}
 html body p,html body li{text-wrap:pretty}
 html body .bp-h,html body .pgk-h,html body .bp-lab,html body .bp-chips li{line-height:1.35}
 /* 3. Nothing smaller than 13px */
