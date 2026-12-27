@@ -100,7 +100,7 @@ form.brief.qz .row .btn.qskip{background:transparent;border-color:transparent;bo
 <link rel="stylesheet" href="css/chat.css?v=20261228a"><link rel="stylesheet" href="css/voice.css?v=20261228a">
 <link rel="stylesheet" href="css/clean.css?v=20261228b">
 <link rel="stylesheet" href="css/pill.css?v=20261228c">
-<link rel="stylesheet" href="css/type.css?v=20261228e">
+<link rel="stylesheet" href="css/type.css?v=20261228f">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -112,15 +112,15 @@ form.brief.qz .row .btn.qskip{background:transparent;border-color:transparent;bo
 <div class="cgrid">
 <div class="chead rv">
 <h1>work with me</h1>
-<p class="lead">Tell us a little about your project. We reply within one business day with your project details form.</p>
+<p class="lead">Send a quick question, check a rush slot, or start a new edit. Most replies go out within one business day — or message us privately anytime.</p>
 <p class="mnl" id="mnl" hidden></p>
 </div>
 <form class="brief qz rv" id="qb" aria-labelledby="qbt" novalidate style="--d:120ms">
 <h3 class="sr" id="qbt" aria-level="2" role="heading">Contact form</h3>
 <div class="pp"><p id="qlab" aria-live="polite">Step 1 of 3</p><div class="pbar" aria-hidden="true"><span id="qbar"></span></div></div>
 <div class="qstep" data-s="0">
-<h3 class="qh" id="qh0" tabindex="-1">What do you need?</h3>
-<select id="bs" name="topic" aria-label="What do you need?"><option value="" selected>Subject</option><option value="New Project Inquiry" data-l="A new wedding edit">New Project Inquiry</option><option value="Rush Edit Request" data-hide="1">Rush Edit Request</option><option value="Pricing Inquiry" data-l="A pricing question">Pricing Inquiry</option><option value="Other" data-l="Something else">Other</option></select>
+<h3 class="qh" id="qh0" tabindex="-1">What are you here for?</h3>
+<select id="bs" name="topic" aria-label="What are you here for?"><option value="" selected>Subject</option><option value="New Project Inquiry" data-l="A new wedding edit" data-d="Start a project and get your exact quote">New Project Inquiry</option><option value="Rush Edit Request" data-l="A rush edit" data-d="+$50 rush fee · timing depends on your needs">Rush Edit Request</option><option value="Pricing Inquiry" data-l="Pricing or custom deal" data-d="Rates, bundles, retainers, or private quote">Pricing Inquiry</option><option value="Quick Inquiry" data-l="Just a quick question" data-d="No commitment or project form yet">Quick Inquiry</option><option value="Other" data-l="Something else" data-d="Collabs, workflows, or general chat">Other</option></select>
 </div>
 <div class="qstep" data-s="1" hidden>
 <h3 class="qh" id="qh1" tabindex="-1">When do you need it?</h3>
@@ -128,29 +128,46 @@ form.brief.qz .row .btn.qskip{background:transparent;border-color:transparent;bo
 </div>
 <div class="qstep" data-s="2" hidden>
 <h3 class="qh" id="qh2" tabindex="-1">Where should we send your reply?</h3>
+<p class="qsub" id="qsub" hidden></p>
+<div class="qrush" id="qrush" hidden>
+<p><strong>Rush fee: +$50</strong> added to your edit rate. Turnaround depends on your needs and our current queue — we’ll confirm before you commit.</p>
+<a class="btn ghost wa" id="qwa" href="contact.html" target="_blank" rel="noopener" hidden data-ev="CTA Click" data-label="Rush: WhatsApp fast lane">Need an answer fast? WhatsApp us</a>
+</div>
 <div class="qtwo">
 <input type="text" id="bn" enterkeyhint="next" name="first_name" placeholder="First Name" aria-label="First Name" autocomplete="given-name" autocapitalize="words" aria-describedby="bmsg" required>
 <input type="text" id="bln" enterkeyhint="next" name="last_name" placeholder="Last Name" aria-label="Last Name" autocomplete="family-name" autocapitalize="words" aria-describedby="bmsg" required>
 </div>
 <input type="email" id="be" enterkeyhint="next" name="email" placeholder="Email" aria-label="Email" autocomplete="email" inputmode="email" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="bmsg" required>
-<textarea id="bm" name="message" rows="4" placeholder="Anything we should know (optional)" aria-label="Message"></textarea>
+<div class="qtwo" id="qrushfields" hidden>
+<input type="text" id="bdead" enterkeyhint="next" name="deadline" placeholder="Target deadline (e.g. Fri 5pm)" aria-label="Target deadline" aria-describedby="bmsg">
+<select id="bready" name="footage_ready" aria-label="Is your footage ready?"><option value="" selected>Is your footage ready?</option><option>Ready to upload now</option><option>Uploading soon</option><option>Still culling / prepping</option><option>Not sure yet</option></select>
+</div>
+<textarea id="bm" name="message" rows="4" placeholder="Anything we should know (optional)" aria-label="Message" aria-describedby="bmsg"></textarea>
+<div id="qhwrap">
 <select id="bh" name="heard_from" aria-label="How did you hear about us?"><option value="" selected>How did you hear about us?</option><option>Instagram</option><option>Facebook</option><option>Google search</option><option>YouTube</option><option>Another videographer</option><option>Friend or referral</option><option>Other</option></select>
-<details class="qmore" id="bmore"><summary>Add company details <small>(optional)</small></summary>
+</div>
+<details class="qmore" id="bmore"><summary id="bmore-s">Add company details <small>(optional)</small></summary>
 <div class="qtwo">
 <input type="text" id="bco" enterkeyhint="next" name="company" placeholder="Company Name" aria-label="Company Name" autocomplete="organization">
 <input type="text" id="bw" enterkeyhint="next" name="website" placeholder="Company Website" aria-label="Company Website" inputmode="url" autocomplete="url" autocapitalize="off" autocorrect="off" spellcheck="false">
-</div></details>
-<label class="agree"><input type="checkbox" id="bt2" aria-describedby="bmsg"><span>I have read and agree with your <a class="linkbtn" href="terms.html" target="_blank" rel="noopener">terms and conditions</a></span></label>
+</div>
+<div id="qhslot"></div>
+</details>
+<label class="agree" id="bagree"><input type="checkbox" id="bt2" aria-describedby="bmsg"><span>I have read and agree with your <a class="linkbtn" href="terms.html" target="_blank" rel="noopener">terms and conditions</a></span></label>
 <div class="hp" aria-hidden="true"><label>Leave this empty<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
 </div>
 <p id="bmsg" role="status"></p>
 <div class="row" id="srow"><button class="btn ghost" type="button" id="bback" hidden>Back</button><button class="btn" type="button" id="bnext" hidden>Next</button><button class="btn" type="submit" id="bsend" hidden>Send my brief</button></div>
-<p class="form-note">We only use your details to reply and plan your project. Getting footage ready? Read <a href="how-to-prep-wedding-footage-for-an-editor.html">how to prep it</a>.</p>
+<p class="form-note" id="qnote">We only use your details to reply and plan your project. Getting footage ready? Read <a href="how-to-prep-wedding-footage-for-an-editor.html">how to prep it</a>.</p>
 </form>
 <div class="balt">
-<p>Prefer a quick message?</p>
-<div class="balt-row"><a class="btn ghost wa" href="contact.html" target="_blank" rel="noopener" hidden data-ev="CTA Click" data-label="Contact: WhatsApp">WhatsApp us</a><button class="btn ghost" type="button" id="bcopy">Copy our email</button></div>
-<p class="balt-note">Already a client? <a href="project-details.html">Go straight to the project details form</a></p>
+<p class="balt-h">Prefer to message privately?</p>
+<div class="balt-row" id="bdm"><a class="btn ghost wa" href="contact.html" target="_blank" rel="noopener" hidden data-ev="CTA Click" data-label="Contact: WhatsApp">WhatsApp</a><a class="btn ghost ig" href="contact.html" target="_blank" rel="noopener" hidden data-ev="CTA Click" data-label="Contact: Instagram">Instagram DM</a><a class="btn ghost fb" href="contact.html" target="_blank" rel="noopener" hidden data-ev="CTA Click" data-label="Contact: Facebook">Facebook DM</a><button class="btn ghost" type="button" id="bcopy">Copy email</button></div>
+<p class="balt-sub">Best for quick questions, custom rates, private negotiation, and rush checks.</p>
+<div class="balt-ret">
+<p class="balt-ret-h">Worked with us before?</p>
+<p class="balt-note">No need to fill out another brief. Just DM your footage link, edit type, and deadline on WhatsApp, Instagram, Facebook, or email. Prefer a form? <a href="project-details.html">Go straight to project details →</a></p>
+</div>
 </div>
 </div>
 </section>
@@ -169,8 +186,8 @@ form.brief.qz .row .btn.qskip{background:transparent;border-color:transparent;bo
 <h3 id="bdt">Thank you!</h3>
 <p id="bdl">Your brief is in. We’ll reply to <strong id="bde"></strong> within one business day.</p>
 <h4>What happens next</h4>
-<ol><li>We email you a short project details form.</li><li>You add your footage link, deadline, music and any special requests.</li><li>We confirm your price and timing within one business day, and start only once you agree. Your first draft arrives on Frame.io.</li></ol>
-<div class="bd-btns"><button class="btn" type="button" id="bdx" autofocus>Done</button><a class="btn ghost wa" href="#contact" target="_blank" rel="noopener" hidden data-ev="CTA Click" data-label="Next steps: WhatsApp">Message us on WhatsApp</a></div>
+<ol id="bdsteps"><li>We email you a short project details form.</li><li>You add your footage link, deadline, music and any special requests.</li><li>We confirm your price and timing within one business day, and start only once you agree. Your first draft arrives on Frame.io.</li></ol>
+<div class="bd-btns"><button class="btn" type="button" id="bdx" autofocus>Done</button><a class="btn ghost wa" id="bdwa" href="#contact" target="_blank" rel="noopener" hidden data-ev="CTA Click" data-label="Next steps: WhatsApp">Message us on WhatsApp</a></div>
 </div></dialog>
 <dialog id="pv" class="doc" aria-labelledby="pvt"><div class="doc-in">
 <h3 id="pvt">Privacy</h3>
@@ -186,7 +203,7 @@ form.brief.qz .row .btn.qskip{background:transparent;border-color:transparent;bo
 </div></dialog>
 <button class="top" id="top" type="button" aria-label="Back to top">↑</button>
 <script src="js/config.js?v=20261130d"></script>
-<script src="js/site.js?v=20261228e"></script>
+<script src="js/site.js?v=20261228f"></script>
 <script src="js/sidebar.js?v=20261228d"></script>
 <script src="js/fx.js?v=20261227a" defer></script><script defer src="js/voice.js?v=20261203b"></script><script defer src="js/chat.js?v=20261221a"></script>
 <div id="page-ready" hidden></div>

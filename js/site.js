@@ -16,9 +16,9 @@ const webLink=x=>/^[^\s\/@]+\.[a-z]{2,}([\/?#:]\S*)?$/i.test(x)?"https://"+x:x;
 /* ===== Contact channels, footer socials, privacy dialog ===== */
 (()=>{const ch=[];
  if(CFG.whatsapp){const u="https://wa.me/"+CFG.whatsapp.replace(/\D/g,"")+"?text="+encodeURIComponent("Hi Marcus Wedding Studio, I’d like to ask about an edit.");ch.push(["WhatsApp",u]);document.querySelectorAll(".wa").forEach(a=>{a.href=u;a.hidden=false});document.documentElement.classList.add("has-wa")}
- if(CFG.instagram)ch.push(["Instagram",CFG.instagram]);
+ if(CFG.instagram){ch.push(["Instagram",CFG.instagram]);document.querySelectorAll(".ig").forEach(a=>{a.href=CFG.instagram;a.hidden=false})}
  if(CFG.youtube)ch.push(["YouTube",CFG.youtube]);
- if(CFG.facebook)ch.push(["Facebook",CFG.facebook]);
+ if(CFG.facebook){ch.push(["Facebook",CFG.facebook]);document.querySelectorAll(".fb").forEach(a=>{a.href=CFG.facebook;a.hidden=false})}
  if(CFG.booking)document.querySelectorAll(".bk").forEach(a=>{a.href=CFG.booking;a.hidden=false});
  const all=CFG.booking?[...ch,["Book a call",CFG.booking]]:ch;
  const a=(c,cls)=>`<a ${cls?`class="${cls}" `:""}href="${esc(c[1])}" target="_blank" rel="noopener" data-ev="Channel Click" data-label="${esc(c[0])}">${esc(c[0])}</a>`;
@@ -118,18 +118,20 @@ const sendFailed=(box,href,to)=>{sfx("error");const a=document.createElement("a"
 const enterMovesOn=f=>f.addEventListener("keydown",e=>{if(e.key!=="Enter"||e.isComposing||!e.target.matches("input[type=text],input[type=email],input[type=url]"))return;
  e.preventDefault();const all=[...f.querySelectorAll("input:not([name=_gotcha]),select,textarea")].filter(x=>x.getClientRects().length),n=all[all.indexOf(e.target)+1];if(n)n.focus();else e.target.blur()});
 
-/* ===== Contact page: brief form ===== */
+/* ===== Contact page: branching brief / inquiry / rush form ===== */
 (()=>{
 const f=$("qb");if(!f)return;
-const msg=$("bmsg"),btn=$("bsend"),TO="marcusweddingstudio@gmail.com",SEND=CFG.formEndpoint?"Send my brief":"Email my brief";
-btn.textContent=SEND;
+const msg=$("bmsg"),btn=$("bsend"),TO="marcusweddingstudio@gmail.com";
+const LABELS={new:"Send my brief",rush:"Check rush availability",pricing:"Ask for a private quote",quick:"Send my question",other:"Send message"};
+const MAIL_LABELS={new:"Email my brief",rush:"Email rush request",pricing:"Email quote request",quick:"Email my question",other:"Email message"};
+const sendLabel=m=>CFG.formEndpoint?(LABELS[m]||LABELS.new):(MAIL_LABELS[m]||MAIL_LABELS.new);
 document.documentElement.classList.add("pg-c");
 /* Remember a half-finished form in this browser until it is sent */
-const KEY="briefDraft",ids=["bn","bln","bco","bw","be","bs","bm","bh","bwhen"];
-try{const o=JSON.parse(localStorage.getItem(KEY)||"null");if(o&&typeof o==="object")ids.forEach(i=>{if(typeof o[i]!=="string")return;const el=$(i);if(el.tagName==="SELECT"&&![...el.options].some(x=>x.value===o[i]))return;el.value=o[i]})}catch(e){}
+const KEY="briefDraft",ids=["bn","bln","bco","bw","be","bs","bm","bh","bwhen","bdead","bready"];
+try{const o=JSON.parse(localStorage.getItem(KEY)||"null");if(o&&typeof o==="object")ids.forEach(i=>{if(typeof o[i]!=="string")return;const el=$(i);if(!el)return;if(el.tagName==="SELECT"&&![...el.options].some(x=>x.value===o[i]))return;el.value=o[i]})}catch(e){}
 let att={};
 const ATT=["pick","brq","br"];
-const save=()=>{try{const o={...att};ids.forEach(i=>{o[i]=$(i).value});localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}};
+const save=()=>{try{const o={...att};ids.forEach(i=>{const el=$(i);if(el)o[i]=el.value});localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}};
 f.addEventListener("input",save);f.addEventListener("change",save);
 /* Picks from other pages ("Try a test edit", "Use as reference", "Get my exact price") show as removable tags
    above the questions, and are added to the message when the brief is sent. */
@@ -146,74 +148,188 @@ const paint=()=>{tags.textContent="";const keys=ATT.filter(k=>att[k]);tags.hidde
   x.onclick=()=>{delete att[k];save();paint()};li.append(t,x);ul.append(li)});
  tags.append(h,ul)};
 const notes=()=>{try{const o=JSON.parse(localStorage.getItem(KEY)||"null")||{};att={};ATT.forEach(k=>{if(typeof o[k]==="string"&&o[k])att[k]=o[k]});
- const m=$("bm"),t=$("bs");if(att.pick){m.value=m.value.replace(PICK,"").trim();if(!t.value)t.value="Pricing Inquiry";save()}paint()}catch(e){}};
+ const m=$("bm"),t=$("bs");if(att.pick){m.value=m.value.replace(PICK,"").trim();if(!t.value)t.value="Pricing Inquiry";save()}
+ else if(att.brq&&!t.value){t.value="New Project Inquiry";save()}
+ paint()}catch(e){}};
 const full=()=>[$("bm").value.trim(),att.pick,att.brq&&att.brq+".",att.br&&"Reference film: "+att.br].filter(Boolean).join("\n");
 /* A page loaded ahead of the click (prerender) must wait until it is shown, or the note isn't saved yet */
-if(document.prerendering)document.addEventListener("prerenderingchange",()=>{notes();sync()},{once:true});else notes();
-addEventListener("pageshow",e=>{if(e.persisted){notes();sync()}});
-/* One question at a time: option cards are built from the selects (which stay the source of truth), then the contact details come last */
+if(document.prerendering)document.addEventListener("prerenderingchange",()=>{notes();syncMode();show(initialStep())},{once:true});else notes();
+addEventListener("pageshow",e=>{if(e.persisted){notes();syncMode();sync()}});
+
+/* Determine which path the visitor chose */
+const bs=$("bs"),bwhen=$("bwhen");
+const pickMode=()=>{const v=bs.value;
+ if(v==="Rush Edit Request")return"rush";
+ if(v==="Quick Inquiry")return"quick";
+ if(v==="Pricing Inquiry")return"pricing";
+ if(v==="Other")return"other";
+ if(/^Rush/.test(bwhen.value))return"rush";
+ return"new"};
+/* New wedding edits (or unselected) show the timeline step; rush, pricing, quick, and other go straight to details */
+const hasTimeline=()=>!bs.value||bs.value==="New Project Inquiry";
+const stepPlan=()=>hasTimeline()?[0,1,2]:[0,2];
+
+/* Build option cards from the selects (which stay the source of truth) */
 f.classList.add("qz-js");
-const steps=[...f.querySelectorAll(".qstep")],bar=$("qbar"),lab=$("qlab"),back=$("bback"),nxt=$("bnext"),srow=$("srow"),picks=[$("bs"),$("bwhen")],last=steps.length-1;
-const cards=picks.map((sel,i)=>{const box=document.createElement("div"),opts=[...sel.options].filter(o=>o.value&&!o.dataset.hide);box.className="qopts"+(opts.length>4?" two":"");box.setAttribute("role","group");box.setAttribute("aria-labelledby","qh"+i);
- opts.forEach(o=>{const b=document.createElement("button"),t=document.createElement("span"),dot=document.createElement("i");b.type="button";b.className="qopt";b.dataset.v=o.value;b.setAttribute("aria-pressed","false");t.textContent=o.dataset.l||o.textContent;dot.setAttribute("aria-hidden","true");b.append(t,dot);box.appendChild(b)});
+const steps=[...f.querySelectorAll(".qstep")],bar=$("qbar"),lab=$("qlab"),back=$("bback"),nxt=$("bnext"),srow=$("srow"),picks=[bs,bwhen],last=steps.length-1;
+const cards=picks.map((sel,i)=>{const box=document.createElement("div"),opts=[...sel.options].filter(o=>o.value&&!o.dataset.hide);
+ box.className="qopts"+(opts.length>4&&i>0?" two":"");box.setAttribute("role","group");box.setAttribute("aria-labelledby","qh"+i);
+ opts.forEach(o=>{const b=document.createElement("button"),t=document.createElement("span"),nm=document.createElement("span"),dot=document.createElement("i");
+  b.type="button";b.className="qopt";b.dataset.v=o.value;b.setAttribute("aria-pressed","false");
+  t.className="qtxt";nm.className="qopt-t";nm.textContent=o.dataset.l||o.textContent;t.appendChild(nm);
+  if(o.dataset.d){const d=document.createElement("small");d.className="qopt-d";d.textContent=o.dataset.d;t.appendChild(d)}
+  dot.setAttribute("aria-hidden","true");b.append(t,dot);box.appendChild(b)});
  sel.classList.add("qsrc");sel.after(box);return box});
 const sync=()=>cards.forEach((box,i)=>box.querySelectorAll(".qopt").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.v===picks[i].value))));
+
+/* Prefill WhatsApp links based on the current mode and details */
+const waHref=m=>{if(!CFG.whatsapp)return"contact.html";
+ let text="Hi Marcus Wedding Studio, I’d like to ask about an edit.";
+ if(m==="rush"){const dl=$("bdead").value.trim();text="Hi Marcus Wedding Studio, I need a rush edit (+$50 rush fee)"+(dl?" by "+dl:"")+". Are you available?"}
+ else if(m==="pricing"){text="Hi Marcus Wedding Studio, I’d like to discuss pricing / a custom quote privately."+(att.pick?" ("+tagText("pick")+")":"")}
+ else if(m==="quick"){text="Hi Marcus Wedding Studio, I have a quick question about wedding video editing."}
+ else if(m==="other"){text="Hi Marcus Wedding Studio, I wanted to reach out about something."}
+ return"https://wa.me/"+CFG.whatsapp.replace(/\D/g,"")+"?text="+encodeURIComponent(text)};
+const syncWa=m=>{if(!CFG.whatsapp)return;const u=waHref(m);
+ [$("qwa"),$("bdwa"),document.querySelector(".balt .wa")].forEach(el=>{if(el){el.href=u;el.hidden=false}})};
+
+/* Adapt Step 3 fields, copy, validation rules, and CTA to match the chosen path */
+const qh2=$("qh2"),qsub=$("qsub"),qrush=$("qrush"),qrf=$("qrushfields"),bagree=$("bagree"),qnote=$("qnote");
+const bh=$("bh"),qhwrap=$("qhwrap"),qhslot=$("qhslot"),bmoreS=$("bmore-s");
+const COPY={
+ new:{h:"Where should we send your reply?",sub:"",fn:"First Name",ln:"Last Name",bm:"Anything we should know (optional)",note:'We only use your details to reply and plan your project. Getting footage ready? Read <a href="how-to-prep-wedding-footage-for-an-editor.html">how to prep it</a>.',more:'Add company details <small>(optional)</small>'},
+ rush:{h:"Rush edit details",sub:"",fn:"First Name",ln:"Last Name",bm:"Which edit(s) do you need (teaser, highlight, ceremony, speeches) and roughly how much footage?",note:'We’ll check our queue and confirm exact turnaround and price (+$50 flat rush fee) before starting.',more:'Add studio details <small>(optional)</small>'},
+ pricing:{h:"Tell us what you’re looking for",sub:"Custom quotes, bundles, and studio retainers are handled privately — by email or DM.",fn:"First name",ln:"Last name (optional)",bm:"Share what you need, how many weddings, or your budget range",note:"We only use your details to reply privately. No project details form unless you decide to book.",more:'More details <small>(optional)</small>'},
+ quick:{h:"Ask us anything",sub:"Just a quick question — no commitment and no project details form required.",fn:"Your name",ln:"Last name (optional)",bm:"What would you like to ask?",note:"We only use your details to reply. Prefer chat? Use WhatsApp, Instagram, or Facebook below.",more:'More details <small>(optional)</small>'},
+ other:{h:"Send us a note",sub:"Collabs, workflow questions, or anything else — we read every message.",fn:"Your name",ln:"Last name (optional)",bm:"How can we help?",note:"We only use your details to reply.",more:'More details <small>(optional)</small>'}
+};
 let cur=0,tm=0;
+const syncMode=()=>{
+ const m=pickMode(),c=COPY[m]||COPY.new,light=m==="quick"||m==="pricing"||m==="other";
+ qh2.textContent=c.h;
+ qsub.textContent=c.sub;qsub.hidden=!c.sub;
+ qrush.hidden=m!=="rush";
+ qrf.hidden=m!=="rush";
+ $("bdead").required=m==="rush";
+ $("bln").required=!light;
+ $("bn").placeholder=c.fn;$("bln").placeholder=c.ln;
+ $("bm").placeholder=c.bm;
+ $("bm").required=m==="quick"||m==="other"||(m==="pricing"&&!att.pick);
+ bagree.hidden=light;
+ qnote.innerHTML=cur===0?COPY.new.note:c.note;
+ bmoreS.innerHTML=c.more;
+ if(m==="new"){if(bh.parentNode!==qhwrap)qhwrap.appendChild(bh)}
+ else{if(bh.parentNode!==qhslot)qhslot.appendChild(bh)}
+ btn.textContent=sendLabel(m);
+ syncWa(cur===0?"new":m);
+};
+
 const eq=()=>{const cs=steps.slice(0,last);cs.forEach(s=>s.style.minHeight="");let m=0;cs.forEach(s=>{const h=s.hidden;s.hidden=false;m=Math.max(m,s.offsetHeight);s.hidden=h});cs.forEach(s=>s.style.minHeight=m+"px")};
-const show=(n,focus)=>{cur=n;steps.forEach((s,i)=>s.hidden=i!==n);bar.style.width=(n+1)*100/steps.length+"%";lab.textContent="Step "+(n+1)+" of "+steps.length;
- const has=n<last&&!!picks[n].value;back.hidden=n===0;nxt.hidden=n===last||(n===0&&!has);btn.hidden=n!==last;srow.hidden=n===0&&!has;srow.classList.toggle("one",n===0);
+const show=(n,focus)=>{
+ const plan=stepPlan();
+ if(!plan.includes(n))n=plan[plan.length-1];
+ cur=n;
+ const pos=plan.indexOf(n);
+ steps.forEach((s,i)=>s.hidden=i!==n);
+ bar.style.width=((pos+1)*100/plan.length)+"%";
+ lab.textContent="Step "+(pos+1)+" of "+plan.length;
+ const has=n<last&&!!picks[n].value;
+ back.hidden=pos===0;
+ nxt.hidden=n===last||(n===0&&!has);
+ btn.hidden=n!==last;
+ srow.hidden=n===0&&!has;
+ srow.classList.toggle("one",pos===0);
  if(n<last){nxt.textContent=has?"Next":"Skip";nxt.classList.toggle("qskip",!has)}
+ if(n===0&&!($("bco").value||$("bw").value||$("bh").value))$("bmore").open=false;
+ syncMode();
  home();sync();
- if(focus){steps[n].querySelector(".qh").focus({preventScroll:true});if(f.getBoundingClientRect().top<90)f.scrollIntoView({block:"start",behavior:reduce?"auto":"smooth"});track("Brief Step",{step:n+1})}};
+ if(focus){steps[n].querySelector(".qh").focus({preventScroll:true});if(f.getBoundingClientRect().top<90)f.scrollIntoView({block:"start",behavior:reduce?"auto":"smooth"});track("Brief Step",{step:pos+1,path:pickMode()})}};
+const goNext=()=>{const plan=stepPlan(),pos=plan.indexOf(cur);if(pos<plan.length-1)show(plan[pos+1],true)};
+const goBack=()=>{const plan=stepPlan(),pos=plan.indexOf(cur);if(pos>0)show(plan[pos-1],true)};
 f.addEventListener("click",e=>{const b=e.target.closest(".qopt");if(!b)return;const i=cards.indexOf(b.parentNode);if(i<0)return;
- picks[i].value=b.dataset.v;picks[i].dispatchEvent(new Event("change",{bubbles:true}));sync();clearTimeout(tm);
- if(i===cur)tm=setTimeout(()=>show(cur+1,true),reduce?120:450)});
-back.addEventListener("click",()=>{clearTimeout(tm);show(cur-1,true)});
-nxt.addEventListener("click",()=>{clearTimeout(tm);show(cur+1,true)});
-f.addEventListener("reset",()=>setTimeout(()=>{att={};paint();$("bmore").open=false;show(0)},0));
+ if(i===0&&b.dataset.v!=="New Project Inquiry"&&bwhen.value)bwhen.value="";
+ picks[i].value=b.dataset.v;picks[i].dispatchEvent(new Event("change",{bubbles:true}));syncMode();sync();clearTimeout(tm);
+ if(i===cur)tm=setTimeout(goNext,reduce?120:380)});
+back.addEventListener("click",()=>{clearTimeout(tm);goBack()});
+nxt.addEventListener("click",()=>{clearTimeout(tm);goNext()});
+$("bdead").addEventListener("input",()=>syncWa(cur===0?"new":pickMode()));
+f.addEventListener("reset",()=>setTimeout(()=>{att={};paint();$("bmore").open=false;syncMode();show(0)},0));
 if($("bco").value||$("bw").value)$("bmore").open=true;
 let started=false;f.addEventListener("focusin",()=>{if(!started){started=true;track("Brief Start")}});
-const topic=()=>/^Rush/.test($("bwhen").value)&&(!$("bs").value||$("bs").value==="New Project Inquiry")?"Rush Edit Request":$("bs").value;
-const subj=()=>(topic()||"Editing inquiry")+" from "+name();
+
+const topic=()=>pickMode()==="rush"?"Rush Edit Request":(bs.value||"Quick Inquiry");
 const name=()=>($("bn").value.trim()+" "+$("bln").value.trim()).trim();
+const subj=()=>topic()+" from "+name();
 const site=()=>webLink($("bw").value.trim());
 /* Ready-made questionnaire link for this client; it arrives in your brief email only */
 const personal=()=>{const u=new URL("project-details.html",location.href),q=new URLSearchParams({email:$("be").value.trim(),studio:$("bco").value.trim()||name()});
  if(/test edit/i.test(full()))q.set("type","test");u.hash=q.toString();return u.href};
-["bn","bln","be","bt2"].forEach(i=>$(i).addEventListener(i==="bt2"?"change":"input",()=>$(i).removeAttribute("aria-invalid")));
+["bn","bln","be","bdead","bm","bt2"].forEach(i=>$(i).addEventListener(i==="bt2"?"change":"input",()=>$(i).removeAttribute("aria-invalid")));
 /* The error message sits under the field it is about, and returns above the button afterwards */
 const home=()=>{msg.classList.remove("at");msg.textContent="";$("srow").before(msg)};
 const fixed=()=>{if(msg.textContent)home()};
 f.addEventListener("input",fixed);f.addEventListener("change",fixed);enterMovesOn(f);
-/* arriving with a topic already chosen (from Pricing) starts at the next question */
-show($("bn").value.trim()||$("be").value.trim()?last:$("bs").value?1:0);eq();addEventListener("resize",eq);addEventListener("load",eq);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(eq);
-/* Thank-you pop-up, shown only after the form service confirms the brief was received */
-const pop=$("bdone");
-const thanks=(who,mail)=>{if(!pop||!pop.showModal)return;$("bdt").textContent="Thank you, "+who+"!";$("bde").textContent=mail;pop.showModal();pop.scrollTop=0};
+
+/* Arriving with a topic already chosen (e.g. from Pricing) jumps to the next relevant step */
+const initialStep=()=>($("bn").value.trim()||$("be").value.trim())?last:bs.value?(hasTimeline()?1:last):0;
+syncMode();show(initialStep());eq();addEventListener("resize",eq);addEventListener("load",eq);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(eq);
+
+/* Thank-you pop-up tailored to the path submitted */
+const pop=$("bdone"),bdsteps=$("bdsteps"),bdwa=$("bdwa");
+const DONE={
+ new:{t:w=>"Thank you, "+w+"!",l:m=>["Your brief is in. We’ll reply to ",m," within one business day."],s:["We email you a short project details form.","You add your footage link, deadline, music and any special requests.","We confirm your price and timing within one business day, and start only once you agree. Your first draft arrives on Frame.io."],wa:"Message us on WhatsApp"},
+ rush:{t:w=>"Rush request in, "+w+"!",l:m=>["We’re checking our editing queue now and will reply to ",m," as soon as possible."],s:["We confirm availability, exact turnaround for your needs, and your quote (+$50 flat rush fee).","Once you say yes, we send a quick link for your footage and details.","Editing starts right away as soon as your files are ready."],wa:"Need a faster answer? WhatsApp us"},
+ pricing:{t:w=>"Got your message, "+w+"!",l:m=>["We’ll reply to ",m," within one business day with private pricing and options."],s:["We review what you need (including any custom rate, bundle, or retainer details).","We reply privately by email — or continue on WhatsApp or DM if you prefer.","No project details form is sent unless you decide to book."],wa:"Continue privately on WhatsApp"},
+ quick:{t:w=>"Got your question, "+w+"!",l:m=>["We’ll reply to ",m," within one business day."],s:["We read your message personally.","You get a straight answer — no forms or commitment needed.","Want to chat sooner? Message us on WhatsApp, Instagram, or Facebook anytime."],wa:"Chat on WhatsApp"},
+ other:{t:w=>"Message received, "+w+"!",l:m=>["Thanks for reaching out. We’ll reply to ",m," within one business day."],s:["We read every message personally.","We’ll get back to you by email — or chat on WhatsApp or social if you prefer."],wa:"Message us on WhatsApp"}
+};
+const thanks=(who,mail,m)=>{if(!pop||!pop.showModal)return;
+ const d=DONE[m]||DONE.new;
+ $("bdt").textContent=d.t(who);
+ const l=d.l(mail),bdl=$("bdl");bdl.textContent="";const st=document.createElement("strong");st.textContent=l[1];bdl.append(l[0],st,l[2]);
+ bdsteps.textContent="";d.s.forEach(txt=>{const li=document.createElement("li");li.textContent=txt;bdsteps.appendChild(li)});
+ if(bdwa&&CFG.whatsapp){bdwa.textContent=d.wa;bdwa.href=waHref(m);bdwa.hidden=false}
+ pop.showModal();pop.scrollTop=0};
 if(pop){$("bdx").onclick=()=>pop.close();pop.addEventListener("click",e=>{if(e.target===pop)pop.close()});pop.addEventListener("close",()=>btn.focus({preventScroll:true}))}
-const ok=()=>{["bn","bln","be","bt2"].forEach(i=>$(i).removeAttribute("aria-invalid"));home();
+
+const ok=()=>{["bn","bln","be","bdead","bm","bt2"].forEach(i=>$(i).removeAttribute("aria-invalid"));home();
+ const m=pickMode(),light=m==="quick"||m==="pricing"||m==="other";
  const bad=(el,t)=>{sfx("error");(el.closest("label")||el).after(msg);msg.classList.add("at");msg.textContent=t;el.setAttribute("aria-invalid","true");el.focus({preventScroll:true});msg.scrollIntoView({block:"center",behavior:reduce?"auto":"smooth"});return false};
- if(!$("bn").value.trim())return bad($("bn"),"Please add your first name.");
- if(!$("bln").value.trim())return bad($("bln"),"Please add your last name.");
- const m=$("be");if(!goodEmail(m))return bad(m,"Please add a valid email so we can reply.");
- if(!$("bt2").checked)return bad($("bt2"),"Please agree to the terms and conditions to continue.");
+ if(!$("bn").value.trim())return bad($("bn"),light?"Please add your name.":"Please add your first name.");
+ if(!light&&!$("bln").value.trim())return bad($("bln"),"Please add your last name.");
+ const em=$("be");if(!goodEmail(em))return bad(em,"Please add a valid email so we can reply.");
+ if(m==="rush"&&!$("bdead").value.trim())return bad($("bdead"),"Please add your target deadline (or type “ASAP”).");
+ if((m==="quick"||m==="other"||(m==="pricing"&&!att.pick))&&!$("bm").value.trim())return bad($("bm"),m==="quick"?"Please write your question so we can help.":"Please add a short note so we know how to help.");
+ if(!light&&!$("bt2").checked)return bad($("bt2"),"Please agree to the terms and conditions to continue.");
  return true};
-const build=()=>"Hi Marcus Wedding Studio,\n\nI'd like to book an edit.\n\n"+[["Name",name()],["Email",$("be").value.trim()],["Company",$("bco").value.trim()],["Website",site()],["Subject",topic()],["Timeline",$("bwhen").value],["Message",full()],["Heard about us from",$("bh").value]].filter(r=>r[1]).map(r=>r[0]+": "+r[1]).join("\n")+"\n\nThanks!";
+
+const build=()=>{const m=pickMode(),rows=[["Name",name()],["Email",$("be").value.trim()],["Company",$("bco").value.trim()],["Website",site()],["Subject",topic()]];
+ if(m==="new"&&bwhen.value)rows.push(["Timeline",bwhen.value]);
+ if(m==="rush"){rows.push(["Rush fee","+$50 flat fee (turnaround depends on needs)"]);if($("bdead").value.trim())rows.push(["Deadline",$("bdead").value.trim()]);if($("bready").value)rows.push(["Footage ready",$("bready").value])}
+ rows.push(["Message",full()],["Heard about us from",$("bh").value]);
+ const intro=m==="rush"?"I'd like to check availability for a rush edit.":m==="quick"?"I have a quick question.":m==="pricing"?"I'd like to ask about pricing / a custom quote.":m==="other"?"I wanted to reach out.":"I'd like to book an edit.";
+ return"Hi Marcus Wedding Studio,\n\n"+intro+"\n\n"+rows.filter(r=>r[1]).map(r=>r[0]+": "+r[1]).join("\n")+"\n\nThanks!"};
 const mailto=()=>"mailto:"+TO+"?subject="+encodeURIComponent(subj())+"&body="+encodeURIComponent(build());
-const payload=()=>{const o={name:name(),first_name:$("bn").value.trim(),last_name:$("bln").value.trim(),email:$("be").value.trim(),company:$("bco").value.trim(),website:site(),heard_from:$("bh").value,topic:topic(),timeline:$("bwhen").value,message:full(),project_details_link:personal(),_subject:subj()};
+const payload=()=>{const m=pickMode();
+ const o={name:name(),first_name:$("bn").value.trim(),last_name:$("bln").value.trim(),email:$("be").value.trim(),company:$("bco").value.trim(),website:site(),heard_from:$("bh").value,topic:topic(),message:full(),_subject:subj()};
+ if(m==="new"&&bwhen.value)o.timeline=bwhen.value;
+ if(m==="rush"){o.timeline="Rush (+$50 fee)";o.rush_fee="$50";if($("bdead").value.trim())o.Deadline=$("bdead").value.trim();if($("bready").value)o.footage_ready=$("bready").value}
+ if(m==="new"||m==="rush"||m==="pricing"||att.brq)o.project_details_link=personal();
  if(CFG.formKey){o.access_key=CFG.formKey;o.subject=o._subject}
  return Object.fromEntries(Object.entries(o).filter(([,v])=>v))};
+
 f.addEventListener("submit",async e=>{e.preventDefault();if(!ok())return;
- if(f.elements._gotcha&&f.elements._gotcha.value){msg.textContent="Thank you! Your message is in. We’ll reply within one business day.";return}
- if(!CFG.formEndpoint){track("Brief Submit",{method:"email"});
+ const m=pickMode();
+ if(f.elements._gotcha&&f.elements._gotcha.value){thanks($("bn").value.trim(),$("be").value.trim(),m);return}
+ if(!CFG.formEndpoint){track("Brief Submit",{method:"email",path:m});
   msg.textContent="Opening your email app. If nothing opens, email us at "+TO+".";location.href=mailto();return}
  btn.disabled=true;btn.textContent="Sending…";
  let sent=false;
  try{const pl=payload();await postForm(pl);logInquiry("brief",pl);
   sent=true;const who=$("bn").value.trim(),mail=$("be").value.trim();
-  home();msg.textContent="Thank you! Your brief is in.";sfx("success");track("Brief Submit",{method:"form"});f.reset();try{localStorage.removeItem(KEY)}catch(e){}thanks(who,mail)}
- catch(err){if(sent)return;track("Brief Error");sendFailed(msg,mailto(),TO)}
- finally{btn.disabled=false;btn.textContent=SEND}})})();
+  home();msg.textContent="Thank you! Your message is in.";sfx("success");track("Brief Submit",{method:"form",path:m});f.reset();try{localStorage.removeItem(KEY)}catch(e){}thanks(who,mail,m)}
+ catch(err){if(sent)return;track("Brief Error",{path:m});sendFailed(msg,mailto(),TO)}
+ finally{btn.disabled=false;btn.textContent=sendLabel(pickMode())}})})();
 
 /* ===== Project details multi-step form ===== */
 (()=>{const f=$("pd");if(!f)return;

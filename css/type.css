@@ -43,17 +43,31 @@ html.bp-bar-on.ai-fab-on body .top{bottom:calc(9.75rem + env(safe-area-inset-bot
 html body .wmain img.wfade{transition:opacity .45s var(--ease);pointer-events:none}
 html body .wmain img.wfade.out{opacity:0}
 
-/* Brief form: attached tags and quick-contact row */
+/* Brief form: attached tags, branching paths, and quick-contact section */
 .batt p,.balt p{margin:0 0 .5rem;font-size:.875rem;color:var(--muted)}
 .batt ul{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;margin:0;padding:0}
 .batt li{display:flex;align-items:center;gap:.25rem;padding-left:.75rem;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:.875rem}
 .batt button{width:44px;height:44px;border:0;background:none;color:var(--ink);font-size:1.2rem;cursor:pointer}
-.balt{margin-top:1.5rem}
-.balt-row{display:flex;flex-wrap:wrap;gap:.6rem}
+.qz .qopt .qtxt{display:grid;gap:.18rem;min-width:0}
+.qz .qopt-t{font-weight:500;line-height:1.25;color:var(--ink)}
+.qz .qopt-d{font-size:max(13px,.8125rem);line-height:1.35;color:var(--muted);font-weight:400}
+.qz .qsub{margin:-.65rem 0 0;font-size:.9375rem;line-height:1.5;color:var(--muted)}
+.qz .qrush{display:grid;gap:.75rem;padding:1rem 1.15rem;border:1px solid color-mix(in srgb,var(--brass) 45%,var(--line));border-left:3px solid var(--brass);border-radius:10px;background:color-mix(in srgb,var(--brass) 9%,var(--bg))}
+.qz .qrush p{margin:0;font-size:.9rem;line-height:1.55;color:var(--ink)}
+.qz .qrush strong{font-weight:600}
+html body .qz .qrush .btn{justify-self:start;min-height:2.75rem;padding:.55rem .95rem;font-size:.875rem;background:var(--bg);color:var(--ink);border:1px solid color-mix(in srgb,var(--brass) 45%,var(--line))}
+.qz #qhwrap:empty,.qz #qhslot:empty{display:none}
+.qz #qhwrap select,.qz #qhslot select{width:100%}
+.balt{margin-top:1.75rem;padding-top:1.5rem;border-top:1px solid var(--line)}
+html body .balt .balt-h{margin:0 0 .7rem;font-size:.9375rem;font-weight:500;color:var(--ink)}
+.balt-row{display:flex;flex-wrap:wrap;gap:.55rem}
 html body .balt .btn{background:transparent;color:var(--ink);border:1px solid var(--line);cursor:pointer}
 html body .balt .btn[hidden]{display:none}
-html body .balt .balt-note{margin:1rem 0 0}
-.balt-note a{color:var(--ink);text-underline-offset:4px}
+html body .balt .balt-sub{margin:.7rem 0 0;font-size:max(13px,.8125rem);line-height:1.5;color:var(--muted)}
+.balt-ret{margin-top:1.25rem;padding:1rem 1.15rem;border:1px solid var(--line);border-radius:10px;background:color-mix(in srgb,var(--card) 55%,var(--bg))}
+html body .balt .balt-ret-h{margin:0 0 .35rem;font-size:.9375rem;font-weight:600;color:var(--ink)}
+html body .balt .balt-note{margin:0;font-size:.875rem;line-height:1.55;color:var(--muted)}
+.balt-note a{color:var(--ink);font-weight:500;text-underline-offset:4px}
 /* Pricing: turnaround line and test edit card */
 html body .bp-time{font-size:.875rem;margin:.75rem 0;opacity:.85}
 .bp-test{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;margin:1rem 0 0;padding:1.1rem 1.25rem;border:1px solid var(--line);border-radius:10px}
