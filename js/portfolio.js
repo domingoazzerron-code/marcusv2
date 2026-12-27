@@ -36,8 +36,8 @@ if(jb&&shown.length){
   const pills=[{k:"all",h:"All"},...shown.map(g=>({k:g.k,h:g.k==="highlight"?"Highlights":(g.k==="teaser"?"Teasers":g.h)}))];
   jb.innerHTML=pills.map((p,i)=>`<button type="button" class="pf-pill${i===0?" is-on":""}" data-filter="${esc(p.k)}" aria-pressed="${i===0?"true":"false"}">${esc(p.h)}</button>`).join("");
   jb.hidden=false;
-  jb.addEventListener("click",e=>{
-    const b=e.target.closest("[data-filter]");if(!b)return;
+  const HASH={highlight:"#highlights",teaser:"#teasers"};
+  const apply=b=>{
     const k=b.getAttribute("data-filter");
     jb.querySelectorAll(".pf-pill").forEach(x=>{const on=x===b;x.classList.toggle("is-on",on);x.setAttribute("aria-pressed",on?"true":"false")});
     host.querySelectorAll(".pf-sec").forEach(sec=>{
@@ -45,6 +45,11 @@ if(jb&&shown.length){
       sec.hidden=!show;
     });
     order=shown.filter(g=>k==="all"||g.k===k).flatMap(g=>g.films);
+  };
+  jb.addEventListener("click",e=>{
+    const b=e.target.closest("[data-filter]");if(!b)return;
+    const k=b.getAttribute("data-filter");apply(b);
+    history.replaceState(null,"",HASH[k]||location.pathname+location.search);
     /* Keep the sticky filter usable: bring first visible section into view under it */
     const first=host.querySelector(".pf-sec:not([hidden])");
     if(first){
@@ -53,6 +58,9 @@ if(jb&&shown.length){
     }
     track("Portfolio Filter",{label:k});
   });
+  /* A shared link such as portfolio.html#teasers opens with that filter on */
+  const fromHash=()=>{const k=Object.keys(HASH).find(x=>HASH[x]===location.hash)||"all",b=jb.querySelector('[data-filter="'+k+'"]');if(b)apply(b)};
+  fromHash();addEventListener("hashchange",fromHash);
 }
 
 /* Film hover preview: cycles YouTube's own frames while the pointer is over a card (mouse devices only) */

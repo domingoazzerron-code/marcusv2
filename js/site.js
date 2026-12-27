@@ -127,18 +127,27 @@ document.documentElement.classList.add("pg-c");
 /* Remember a half-finished form in this browser until it is sent */
 const KEY="briefDraft",ids=["bn","bln","bco","bw","be","bs","bm","bh","bwhen"];
 try{const o=JSON.parse(localStorage.getItem(KEY)||"null");if(o&&typeof o==="object")ids.forEach(i=>{if(typeof o[i]!=="string")return;const el=$(i);if(el.tagName==="SELECT"&&![...el.options].some(x=>x.value===o[i]))return;el.value=o[i]})}catch(e){}
-const save=()=>{try{const o={};ids.forEach(i=>{o[i]=$(i).value});localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}};
+let att={};
+const ATT=["pick","brq","br"];
+const save=()=>{try{const o={...att};ids.forEach(i=>{o[i]=$(i).value});localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}};
 f.addEventListener("input",save);f.addEventListener("change",save);
-/* Notes from other pages ("Try a test edit", "Use as reference", "Get my exact price") are added once, then cleared.
-   A newer price pick replaces the older one. */
+/* Picks from other pages ("Try a test edit", "Use as reference", "Get my exact price") show as removable tags
+   above the questions, and are added to the message when the brief is sent. */
 const PICK=/Films I am interested in: [^.\n]*\. (?:(?:Essentials|Full day) package \(from \$[\d,]+\)|Estimated from \$[\d,]+)\./;
-const notes=()=>{try{const o=JSON.parse(localStorage.getItem(KEY)||"null");if(!o||!(o.brq||o.br||o.pick))return;
- const m=$("bm"),t=$("bs");let text=m.value.trim();
- const add=line=>{if(!text.includes(line))text=(text?text+"\n":"")+line};
- if(o.pick){if(PICK.test(text))text=text.replace(PICK,()=>o.pick);else add(o.pick);if(!t.value)t.value="Pricing Inquiry"}
- if(o.brq)add(o.brq+".");
- if(o.br)add("Reference film: "+o.br);
- m.value=text;save()}catch(e){}};
+const tags=document.createElement("div");tags.className="batt";tags.hidden=true;f.prepend(tags);
+const tagText=k=>{if(k==="brq")return"Test edit";if(k==="br")return"Reference film";
+ const p=att.pick,a=p.match(/(Essentials|Full day) package \(from (\$[\d,]+)\)/);if(a)return a[1]+" package · from "+a[2];
+ const b=p.match(/interested in: ([^.]*)\. Estimated from (\$[\d,]+)/);return b?b[1]+" · from "+b[2]:p};
+const paint=()=>{tags.textContent="";const keys=ATT.filter(k=>att[k]);tags.hidden=!keys.length;if(!keys.length)return;
+ const h=document.createElement("p");h.textContent="Attached to your brief";const ul=document.createElement("ul");
+ keys.forEach(k=>{const li=document.createElement("li"),x=document.createElement("button");let t;
+  if(k==="br"&&/^https:\/\/www\.youtube\.com\//.test(att.br)){t=document.createElement("a");t.href=att.br;t.target="_blank";t.rel="noopener"}else t=document.createElement("span");
+  t.textContent=tagText(k);x.type="button";x.textContent="×";x.setAttribute("aria-label","Remove "+tagText(k));
+  x.onclick=()=>{delete att[k];save();paint()};li.append(t,x);ul.append(li)});
+ tags.append(h,ul)};
+const notes=()=>{try{const o=JSON.parse(localStorage.getItem(KEY)||"null")||{};att={};ATT.forEach(k=>{if(typeof o[k]==="string"&&o[k])att[k]=o[k]});
+ const m=$("bm"),t=$("bs");if(att.pick){m.value=m.value.replace(PICK,"").trim();if(!t.value)t.value="Pricing Inquiry";save()}paint()}catch(e){}};
+const full=()=>[$("bm").value.trim(),att.pick,att.brq&&att.brq+".",att.br&&"Reference film: "+att.br].filter(Boolean).join("\n");
 /* A page loaded ahead of the click (prerender) must wait until it is shown, or the note isn't saved yet */
 if(document.prerendering)document.addEventListener("prerenderingchange",()=>{notes();sync()},{once:true});else notes();
 addEventListener("pageshow",e=>{if(e.persisted){notes();sync()}});
@@ -161,7 +170,7 @@ f.addEventListener("click",e=>{const b=e.target.closest(".qopt");if(!b)return;co
  if(i===cur)tm=setTimeout(()=>show(cur+1,true),reduce?120:450)});
 back.addEventListener("click",()=>{clearTimeout(tm);show(cur-1,true)});
 nxt.addEventListener("click",()=>{clearTimeout(tm);show(cur+1,true)});
-f.addEventListener("reset",()=>setTimeout(()=>{$("bmore").open=false;show(0)},0));
+f.addEventListener("reset",()=>setTimeout(()=>{att={};paint();$("bmore").open=false;show(0)},0));
 if($("bco").value||$("bw").value)$("bmore").open=true;
 let started=false;f.addEventListener("focusin",()=>{if(!started){started=true;track("Brief Start")}});
 const topic=()=>/^Rush/.test($("bwhen").value)&&(!$("bs").value||$("bs").value==="New Project Inquiry")?"Rush Edit Request":$("bs").value;
@@ -170,7 +179,7 @@ const name=()=>($("bn").value.trim()+" "+$("bln").value.trim()).trim();
 const site=()=>webLink($("bw").value.trim());
 /* Ready-made questionnaire link for this client; it arrives in your brief email only */
 const personal=()=>{const u=new URL("project-details.html",location.href),q=new URLSearchParams({email:$("be").value.trim(),studio:$("bco").value.trim()||name()});
- if(/test edit/i.test($("bm").value))q.set("type","test");u.hash=q.toString();return u.href};
+ if(/test edit/i.test(full()))q.set("type","test");u.hash=q.toString();return u.href};
 ["bn","bln","be","bt2"].forEach(i=>$(i).addEventListener(i==="bt2"?"change":"input",()=>$(i).removeAttribute("aria-invalid")));
 /* The error message sits under the field it is about, and returns above the button afterwards */
 const home=()=>{msg.classList.remove("at");msg.textContent="";$("srow").before(msg)};
@@ -189,9 +198,9 @@ const ok=()=>{["bn","bln","be","bt2"].forEach(i=>$(i).removeAttribute("aria-inva
  const m=$("be");if(!goodEmail(m))return bad(m,"Please add a valid email so we can reply.");
  if(!$("bt2").checked)return bad($("bt2"),"Please agree to the terms and conditions to continue.");
  return true};
-const build=()=>"Hi Marcus Wedding Studio,\n\nI'd like to book an edit.\n\n"+[["Name",name()],["Email",$("be").value.trim()],["Company",$("bco").value.trim()],["Website",site()],["Subject",topic()],["Timeline",$("bwhen").value],["Message",$("bm").value.trim()],["Heard about us from",$("bh").value]].filter(r=>r[1]).map(r=>r[0]+": "+r[1]).join("\n")+"\n\nThanks!";
+const build=()=>"Hi Marcus Wedding Studio,\n\nI'd like to book an edit.\n\n"+[["Name",name()],["Email",$("be").value.trim()],["Company",$("bco").value.trim()],["Website",site()],["Subject",topic()],["Timeline",$("bwhen").value],["Message",full()],["Heard about us from",$("bh").value]].filter(r=>r[1]).map(r=>r[0]+": "+r[1]).join("\n")+"\n\nThanks!";
 const mailto=()=>"mailto:"+TO+"?subject="+encodeURIComponent(subj())+"&body="+encodeURIComponent(build());
-const payload=()=>{const o={name:name(),first_name:$("bn").value.trim(),last_name:$("bln").value.trim(),email:$("be").value.trim(),company:$("bco").value.trim(),website:site(),heard_from:$("bh").value,topic:topic(),timeline:$("bwhen").value,message:$("bm").value.trim(),project_details_link:personal(),_subject:subj()};
+const payload=()=>{const o={name:name(),first_name:$("bn").value.trim(),last_name:$("bln").value.trim(),email:$("be").value.trim(),company:$("bco").value.trim(),website:site(),heard_from:$("bh").value,topic:topic(),timeline:$("bwhen").value,message:full(),project_details_link:personal(),_subject:subj()};
  if(CFG.formKey){o.access_key=CFG.formKey;o.subject=o._subject}
  return Object.fromEntries(Object.entries(o).filter(([,v])=>v))};
 f.addEventListener("submit",async e=>{e.preventDefault();if(!ok())return;
@@ -312,3 +321,8 @@ draw();setInterval(()=>{if(!document.hidden)draw()},10000);document.addEventList
 
 /* Back to top */
 (()=>{const b=document.getElementById("top");if(!b)return;const t=()=>b.classList.toggle("show",scrollY>600);addEventListener("scroll",t,{passive:true});t();b.addEventListener("click",()=>scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"}))})();
+
+/* Contact page: copy the email address */
+(()=>{const b=document.getElementById("bcopy");if(!b)return;const label=b.textContent;
+b.addEventListener("click",async()=>{try{await navigator.clipboard.writeText("marcusweddingstudio@gmail.com");b.textContent="Email copied"}catch(e){b.textContent="marcusweddingstudio@gmail.com"}
+setTimeout(()=>{b.textContent=label},4000)})})();

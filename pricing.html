@@ -40,7 +40,7 @@
 <link rel="stylesheet" href="css/chat.css?v=20261228a"><link rel="stylesheet" href="css/voice.css?v=20261228a">
 <link rel="stylesheet" href="css/clean.css?v=20261228b">
 <link rel="stylesheet" href="css/pill.css?v=20261228c">
-<link rel="stylesheet" href="css/type.css?v=20261228d">
+<link rel="stylesheet" href="css/type.css?v=20261228e">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -56,6 +56,7 @@
 <div class="bp-pick">
 <p class="bp-h">1 · Pick a package</p>
 <div class="bp-cards"><article class="bp-card"><span class="bp-badge">Most chosen</span><h2>Essentials</h2><p class="bp-for">Teaser, highlight and ceremony film.</p><p class="bp-cost"><i>from</i><strong>$380</strong><s aria-label="Separately $465">$465</s><span class="bp-save">Save up to $85</span></p><ul class="bp-inc"><li>Teaser · 45–60 sec</li><li>Highlight film · usually 3–5 min</li><li>Ceremony film · multi-cam</li></ul><button type="button" class="bp-sel" data-set="thc" aria-pressed="false"><span class="off">Choose Essentials</span><span class="on">Selected</span></button></article><article class="bp-card"><span class="bp-badge">Best value</span><h2>Full day</h2><p class="bp-for">All four films from the wedding day.</p><p class="bp-cost"><i>from</i><strong>$480</strong><s aria-label="Separately $645">$645</s><span class="bp-save">Save up to $165</span></p><ul class="bp-inc"><li>Teaser · 45–60 sec</li><li>Highlight film · usually 3–5 min</li><li>Ceremony film · multi-cam</li><li>Speeches film · toasts + reactions</li></ul><button type="button" class="bp-sel" data-set="thcs" aria-pressed="false"><span class="off">Choose Full day</span><span class="on">Selected</span></button></article></div>
+<div class="bp-test"><div><h2>Test edit first</h2><p>30–60 seconds on your own footage. A small fee applies, and we confirm it before we start.</p></div><a class="btn ghost" href="contact.html" data-test data-ev="CTA Click" data-label="Pricing: Test edit card">Request a test edit</a></div>
 <div class="bp-row"><p class="bp-h">Or choose your own films</p><button type="button" class="bp-clr" data-set="" aria-pressed="false">Clear</button></div>
 <ul class="bp-ul"><li class="bp-li"><label class="bp-opt"><input class="bp-in" type="checkbox" value="t" data-p="85"><span class="bp-tick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="bp-main"><strong>Teaser</strong><em>Social-ready · 45–60 sec</em><small>A short, punchy cut of the best moments, made to be shared.</small></span><span class="bp-price"><i>from</i>$85</span></label></li><li class="bp-li"><label class="bp-opt"><input class="bp-in" type="checkbox" value="h" data-p="200"><span class="bp-tick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="bp-main"><strong>Highlight film</strong><em>The main film · usually 3–5 min</em><small>The whole day as a cinematic story, matched to your style and music.</small></span><span class="bp-price"><i>from</i>$200</span></label></li><li class="bp-li"><label class="bp-opt"><input class="bp-in" type="checkbox" value="c" data-p="180"><span class="bp-tick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="bp-main"><strong>Ceremony film</strong><em>Full ceremony · multi-cam</em><small>Clean edit from processional to recessional with clear audio.</small></span><span class="bp-price"><i>from</i>$180</span></label></li><li class="bp-li"><label class="bp-opt"><input class="bp-in" type="checkbox" value="s" data-p="180"><span class="bp-tick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="bp-main"><strong>Speeches film</strong><em>Toasts + reactions</em><small>Every toast in one smooth film, audio cleaned for each speaker.</small></span><span class="bp-price"><i>from</i>$180</span></label></li></ul>
 <p class="bp-len">Prices are for the standard lengths. Want a longer highlight? Tell us in your project details and we’ll adjust your quote.</p>
@@ -67,6 +68,7 @@
 <p class="bp-tot"><span id="bpTot">$0</span></p>
 <p class="bp-deal" id="bpDeal" hidden><s id="bpWas" aria-label="Separately"></s><span id="bpSave"></span></p>
 <p class="bp-pk" id="bpPk" hidden></p>
+<p class="bp-time" id="bpTime" hidden></p>
 <ul class="bp-chips" id="bpChips"></ul>
 <div class="bp-nudge" id="bpNudge" hidden><p id="bpNt"></p><button type="button" id="bpNb" class="bp-nb">Upgrade my pick</button></div>
 <a class="btn bp-go" id="bpGo" href="contact.html" data-ev="CTA Click" data-label="Pricing: Get my exact price">Get my exact price</a>
@@ -105,7 +107,7 @@
 </div></dialog>
 <button class="top" id="top" type="button" aria-label="Back to top">↑</button>
 <script src="js/config.js?v=20261130d"></script>
-<script src="js/site.js?v=20261228c"></script>
+<script src="js/site.js?v=20261228e"></script>
 <script>
 (()=>{const root=document.getElementById("bp");if(!root)return;
 const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
@@ -126,6 +128,7 @@ function render(){
  const k=keys().join(""),full=sumOf(k),m=PK.find(p=>p.set===k),total=m?m.price:full;
  count(total);
  $("bpBarTot").textContent=k?money(total):"$0";$("bpBarLab").textContent=k?(m?m.n+" bundle":"Estimate"):"Pick a film";
+ const tm=$("bpTime");tm.hidden=!k;tm.textContent="Typical turnaround: "+(/[cs]/.test(k)?"4–5":"3–4")+" days after we receive your footage and details";
  $("bpLab").textContent=k?(m?"Bundle price from":"Starting from"):"Pick a film to begin";
  const deal=$("bpDeal");
  if(m){deal.hidden=false;$("bpWas").textContent=money(full);const sv=full-m.price;$("bpSave").textContent="You save up to "+money(sv);
