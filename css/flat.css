@@ -12,7 +12,6 @@ html body .words .q3-nm{display:flex;flex-wrap:wrap;gap:.5rem;align-items:baseli
 html body .words .q3-nm b{color:var(--ink)}
 html body .words .q3-nm span{color:var(--muted)}
 /* FAQ */
-html body .faq details{background:none;border-radius:0;padding:0;margin:0;border-bottom:1px solid var(--line)}
 html body .faq.short .faq-stage+.faq-stage{display:none}
 html body .faq-more{margin-top:1.25rem;padding:.7rem 0;background:none;border:0;color:var(--ink);font:inherit;font-weight:600;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 /* About */
