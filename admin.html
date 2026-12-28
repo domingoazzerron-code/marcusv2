@@ -166,6 +166,26 @@ input[type=checkbox]{width:17px;height:17px;accent-color:var(--ink)}
 .sk{background:var(--hover);border-radius:10px;margin-bottom:6px}
 .ni{font-size:12px}
 .empty .btn{margin-top:14px}
+.hg{margin:18px 0 8px;font-size:.95rem}.hg:first-child{margin-top:0}.hg span{opacity:.6;font-weight:400}
+.flow-l{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin:0;padding:0;list-style:none;font-size:.68rem;line-height:1.2;text-align:center}
+.flow-l li{border-top:4px solid color-mix(in srgb,currentColor 18%,transparent);padding-top:6px}
+.flow-l li.done,.flow-l li.cur{border-top-color:currentColor}.flow-l li.cur{font-weight:700}
+/* ui-ux-pro-max: slate surfaces, status green, KPI strip */
+:root{--bg:#f8fafc;--card:#fff;--ink:#0f172a;--muted:#526077;--line:#e2e8f0;--hover:#eef2f7;--brand:#15803d;--on-brand:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f172a;--card:#1b2336;--ink:#f8fafc;--muted:#94a3b8;--line:#2f3a52;--hover:#272f42;--brand:#22c55e;--on-brand:#0f172a}}
+:root[data-theme=dark]{--bg:#0f172a;--card:#1b2336;--ink:#f8fafc;--muted:#94a3b8;--line:#2f3a52;--hover:#272f42;--brand:#22c55e;--on-brand:#0f172a}
+.btn:not(.ghost){background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
+.btn.sm{min-height:40px}
+.ni[aria-selected=true]{box-shadow:inset 3px 0 0 var(--brand)}
+.ni .ct{background:var(--brand);color:var(--on-brand)}
+.kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:20px}
+.kpi div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;display:grid}
+.kpi b{font-size:26px;line-height:1.2;font-variant-numeric:tabular-nums}.kpi small{color:var(--muted);font-size:12px}
+.kpi .warn b{color:var(--warn)}.kpi .bad b{color:var(--bad)}
+#home .rows{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+#home .row{padding:12px}#home .row:last-child{border-bottom:0}#home button.row:hover{background:var(--hover)}
+.flow-l li.done,.flow-l li.cur{border-top-color:var(--brand)}
+@media(max-width:760px){.ni[aria-selected=true]{box-shadow:none;color:var(--brand)}}
 </style>
 <link rel="stylesheet" href="css/type.css?v=20261228h">
 </head>
@@ -514,7 +534,7 @@ const fillBody=async k=>{
   const tsel='<select class="tpl" aria-label="Other replies"><option value="">Other reply…</option>'+T.map((t,n)=>'<option value="'+n+'">'+esc(t.name.replace(/^\d+\.\s*/,""))+'</option>').join("")+'<option value="edit">Edit templates…</option></select>';
   const main=it.st==="new"?(rmail?'<a class="btn" data-a="reply" href="'+esc(rmail)+'">Reply</a>':'<button type="button" class="btn" data-a="replied">Mark replied</button>')
     :it.st==="replied"?'<button type="button" class="btn" data-a="booked">Mark booked</button>'+(rmail?'<a class="btn ghost" href="'+esc(rmail)+'">Follow up</a>':'')
-    :it.st==="booked"?'<button type="button" class="btn" data-a="inv">Create invoice</button>':'<button type="button" class="btn ghost" data-a="new">Reopen</button>';
+    :it.st==="booked"?((it.ps||0)<5?'<button type="button" class="btn" data-adv="'+((it.ps||0)+1)+'">Move to '+esc(PS[(it.ps||0)+1].toLowerCase())+'</button><button type="button" class="btn ghost" data-a="inv">Create invoice</button>':hasInv(it.k)?'':'<button type="button" class="btn" data-a="inv">Create invoice</button>'):'<button type="button" class="btn ghost" data-a="new">Reopen</button>';
   const stsel='<select class="stsel" aria-label="Status">'+ST.map(x=>'<option value="'+x+'"'+(x===it.st?" selected":"")+'>Status: '+LBL[x]+'</option>').join("")+'</select>';
   const wd=parseDay(wdOf(it)),dl=parseDay(dlOf(it),true);
   const job='<div class="job"><label>Quote ('+esc(CUR)+')<input class="in jf" data-f="quote" type="number" min="0" step="any" inputmode="decimal" placeholder="Not quoted yet" value="'+(it.q>0?it.q:"")+'"></label>'
@@ -532,7 +552,7 @@ const fillBody=async k=>{
   const meta='<dl class="f"><dt>Received</dt><dd>'+esc(full(rec.ts))+(rec.page?' · from '+esc(rec.page):'')+(it.src?' · added by hand ('+esc(it.src)+')':'')+'</dd>'+(rec.repliedAt?'<dt>First reply</dt><dd>'+esc(full(rec.repliedAt))+' ('+dur(rec.repliedAt-rec.ts)+' after)</dd>':'')+rows+'</dl>';
   const msg=msgT?'<div class="msg">'+esc(msgT)+'</div>':'';
   if(rec.type==="chat"){box.innerHTML=msg+meta+'<div class="more"><button class="link del" data-a="del">Delete</button></div>';return}
-  box.innerHTML='<div class="next">'+main+(rec.email?tsel:'')+stsel+'</div>'+fu+ret+wl+msg+job
+  box.innerHTML=flowLine(it)+'<div class="next">'+main+(rec.email?tsel:'')+stsel+'</div>'+fu+ret+wl+msg+job
     +'<textarea class="note" rows="3" placeholder="Private note" aria-label="Private note">'+esc(rec.note||"")+'</textarea>'
     +'<details><summary>All details</summary>'+meta+'</details>'
     +'<div class="more">'+(mail?'<button type="button" class="link" data-a="copy">Copy email</button>':'')+(it.st!=="booked"?'<button type="button" class="link" data-a="inv">Invoice</button>':'')+'<button type="button" class="link del" data-a="del">Delete</button></div>'}
@@ -682,6 +702,12 @@ const ini=i=>(i.nm||i.em||"?").trim().split(/\s+/).slice(0,2).map(x=>x[0]).join(
 const openSheet=k=>{const it=items.find(x=>x.k===k);if(!it)return;open=k;const b=$("sc").firstElementChild;$("sc").dataset.k=k;b.id="b-"+k.replace(/:/g,"_");b.innerHTML='<p class="sn">Loading…</p>';render()};
 const closeSheet=()=>{open=null;render()};
 $("sc2").onclick=$("sx").onclick=closeSheet;
+const hasInv=(k,st)=>jget("adminInv",[]).some(x=>x.k===k&&(!st||x.status===st));
+/* New > Replied > Booked > Production > Delivered > Paid */
+const flowLine=it=>{if(it.st==="lost"||it.st==="archived")return "";
+  const ps=it.ps||0,at=it.st==="new"?0:it.st==="replied"?1:hasInv(it.k,"paid")&&ps===5?6:ps===5?5:3;
+  return '<ol class="flow-l" aria-label="Progress">'+["New","Replied","Booked",at===3?PS[ps]:"Production","Delivered","Paid"].map((l,n)=>'<li class="'+(n<at?"done":n===at?"cur":"")+'"'+(n===at?' aria-current="step"':"")+'>'+esc(l)+'</li>').join("")+'</ol>'};
+$("sc").addEventListener("click",e=>{const b=e.target.closest("[data-adv]");if(!b)return;b.disabled=true;pset($("sc").dataset.k,{s:+b.dataset.adv}).then(render)});
 const renderHome=()=>{
   const all=items.filter(isMain),seen=new Set(),need=[];
   const add=(i,t,c,a)=>{if(!seen.has(i.k)){seen.add(i.k);need.push([i,t,c,a])}};
@@ -689,9 +715,12 @@ const renderHome=()=>{
   all.filter(i=>i.st==="new").sort((a,b)=>a.ts-b.ts).forEach(i=>add(i,wait(i),late(i)?"warn":"","Reply"));
   all.filter(fuDue).sort((a,b)=>fuAt(a)-fuAt(b)).forEach(i=>add(i,"No answer","warn","Follow up"));
   const oi=jget("adminInv",[]).filter(invLate).sort((a,b)=>a.date.localeCompare(b.date));
-  const rows=need.map(([i,t,c,a])=>'<button type="button" class="row" data-open="'+esc(i.k)+'"><span class="rt"><b>'+esc(i.nm||i.em||"Unknown")+'</b><small>'+esc(topicOf(i)||i.m||"")+'</small></span><span class="tag '+c+'">'+esc(t)+'</span><span class="btn ghost sm">'+a+'</span></button>')
-    .concat(oi.map(x=>'<div class="row"><span class="rt"><b>'+esc(x.client||"No name")+'</b><small>Invoice '+esc(x.no)+', '+esc(money(x.total))+'</small></span><span class="tag bad">'+invAge(x)+' days unpaid</span><button type="button" class="btn ghost sm" data-rem="'+esc(x.id)+'">Copy reminder</button></div>'));
-  $("home").innerHTML=rows.length?'<div class="rows">'+rows.join("")+'</div>':'<div class="empty">Nothing needs you right now.</div>'};
+  const leadRow=([i,t,c,a])=>'<button type="button" class="row" data-open="'+esc(i.k)+'"><span class="rt"><b>'+esc(i.nm||i.em||"Unknown")+'</b><small>'+esc(topicOf(i)||i.m||"")+'</small></span><span class="tag '+c+'">'+esc(t)+'</span><span class="btn ghost sm">'+a+'</span></button>';
+  const invRow=x=>'<div class="row"><span class="rt"><b>'+esc(x.client||"No name")+'</b><small>Invoice '+esc(x.no)+', '+esc(money(x.total))+'</small></span><span class="tag bad">'+invAge(x)+' days unpaid</span><button type="button" class="btn ghost sm" data-rem="'+esc(x.id)+'">Copy reminder</button></div>';
+  const group=(h,l)=>l.length?'<h3 class="hg">'+h+' <span>'+l.length+'</span></h3><div class="rows">'+l.join("")+'</div>':"";
+  const html=group("Reply",need.filter(x=>x[3]!=="Open").map(leadRow))+group("Due soon",need.filter(x=>x[3]==="Open").map(leadRow))+group("Get paid",oi.map(invRow));
+  const tile=(n,l,c)=>'<div class="'+(n?c:'')+'"><b>'+n+'</b><small>'+l+'</small></div>';
+  $("home").innerHTML='<div class="kpi">'+tile(need.filter(x=>x[3]!=="Open").length,"To reply","warn")+tile(need.filter(x=>x[3]==="Open").length,"Due soon","warn")+tile(oi.length,"Unpaid, late","bad")+'</div>'+(html||'<div class="empty">Nothing needs you right now.</div>')};
 $("p-home").addEventListener("click",e=>{const rm=e.target.closest("[data-rem]");if(rm){const x=jget("adminInv",[]).find(y=>y.id===rm.dataset.rem);if(x)navigator.clipboard.writeText(invMsg(x)).then(()=>toast("Reminder copied"),()=>toast("Couldn't copy. Allow clipboard access"));return}const o=e.target.closest("[data-open]");if(o)openSheet(o.dataset.open)});
 const COLS=[["new","New"],["replied","Replied"],["booked","Booked"],["archived","Done"],["lost","Lost"]],MAXC=25;
 const kcard=i=>{const d=due(i);return'<article class="kc" data-k="'+esc(i.k)+'"><div class="kh"><span class="av">'+esc(ini(i))+'</span><b>'+esc(i.nm||i.em||"Unknown")+'</b>'+(late(i)?'<i class="pulse"></i>':'')+'</div>'+(topicOf(i)?'<small class="k2">'+esc(topicOf(i))+'</small>':'')+(i.m?'<p class="km">'+esc(i.m)+'</p>':'')
