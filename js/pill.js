@@ -27,9 +27,7 @@ if(full){more=el("button","pill-more");more.type="button";more.textContent="Full
 pill.append(brand,btn,tb);D.body.append(scrim,pill,menu);
 var current=null,shown=null;
 var open=function(on){btn.setAttribute("aria-expanded",String(on));menu.classList.toggle("on",on);scrim.classList.toggle("on",on)};
-var lastY=scrollY;
 var update=function(){
- var d=scrollY-lastY;if(Math.abs(d)>6){R.classList.toggle("pill-away",d>0&&!menu.classList.contains("on"));lastY=scrollY}
  var on=mq.matches&&scrollY>80;
  if(on!==shown){shown=on;R.classList.toggle("pilled",on);if(!on)open(false)}
  var was=current;
