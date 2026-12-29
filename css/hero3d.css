@@ -83,3 +83,6 @@
 .stage.px-on .s-in{transform:translate3d(calc(var(--px,0)*8px),calc(var(--py,0)*5px + var(--sy,0)*-28px),0);will-change:transform}
 .stage.px-on h1{transform:translate3d(calc(var(--px,0)*6px),calc(var(--py,0)*4px),0)}
 @media(hover:hover){.stage .btn:not(.ghost):hover{background:#0b0b0b;border-color:rgba(255,255,255,.38);color:var(--st-cream,#f5f5f3)}}
+
+/* Tall, wide screens (tablet upright, phone in desktop mode): do not stretch the film to the whole height */
+@media (min-width:900px) and (orientation:portrait){:root:root .stage{min-height:44rem}}

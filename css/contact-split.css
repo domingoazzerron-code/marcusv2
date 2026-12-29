@@ -1,17 +1,16 @@
 /* Contact button that splits, liquid-style, into four square links. Shapes are drawn in the SVG; js/contact-split.js moves them. */
 .csplit{--cs-fill:var(--ink);--cs-on:var(--bg);display:flex;justify-content:center;min-height:58px}
-.stage .csplit{--cs-fill:#F5F5F3;--cs-on:#111}
 @media (min-width:900px){html body .stage .s-links.csplit{display:flex;justify-content:flex-start;gap:0}}
-.csplit-box{position:relative;flex:none;width:262px;height:58px}
-.csplit-goo{position:absolute;left:-20px;top:-20px;width:302px;height:98px;overflow:visible;fill:var(--cs-fill);pointer-events:none}
-.csplit-btn{position:absolute;top:5px;left:63px;width:136px;height:48px;padding:0;border:0;border-radius:10px;background:none;color:var(--cs-on);font-family:inherit;font-size:.9375rem;font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.csplit-box{position:relative;flex:none;width:296px;height:58px}
+.csplit-goo{position:absolute;left:-20px;top:-20px;width:336px;height:98px;overflow:visible;fill:var(--cs-fill);pointer-events:none}
+.csplit-btn{position:absolute;top:5px;left:80px;width:136px;height:48px;padding:0;border:0;border-radius:10px;background:none;color:var(--cs-on);font-family:inherit;font-size:.9375rem;font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .stage .csplit-btn{left:0}
 .csplit-btn:focus-visible,html body .csplit .csplit-set a:focus-visible{outline:2px solid var(--cs-on);outline-offset:-5px}
 .csplit-set{position:absolute;inset:0;visibility:hidden}
-html body .csplit .csplit-set a{position:absolute;top:0;left:calc(var(--n)*68px);width:58px;height:58px;margin:0;padding:0;border-radius:10px;color:var(--cs-on);text-decoration:none;-webkit-tap-highlight-color:transparent}
+html body .csplit .csplit-set a{position:absolute;top:0;left:calc(var(--n)*76px);width:68px;height:58px;margin:0;padding:0;border-radius:10px;color:var(--cs-on);text-decoration:none;-webkit-tap-highlight-color:transparent}
 .csplit-set a i{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;height:100%;font-style:normal;opacity:0}
 .csplit-set svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
-.csplit-set span{font-size:9px;line-height:1}
+.csplit-set span{font-size:10px;line-height:1;white-space:nowrap}
 .csplit.open .csplit-set{visibility:visible}
 .csplit.open .csplit-btn,.csplit.busy .csplit-set{pointer-events:none}
 .csplit.open .csplit-btn{visibility:hidden}
@@ -19,3 +18,7 @@ html body .csplit .csplit-set a{position:absolute;top:0;left:calc(var(--n)*68px)
 .m-csplit{display:none;margin-top:.75rem}
 @media (max-width:899px){.m-csplit{display:flex}}
 .csplit-goo g{transform-box:fill-box;transform-origin:center;transition:transform .16s cubic-bezier(.23,1,.32,1)}
+/* the hero's old text-link styles (.s-links a) must not reach the squares */
+html body .csplit .csplit-set a{display:block;min-height:0;gap:0;letter-spacing:0}
+html body .csplit .csplit-set a i{width:100%}
+html body .csplit .csplit-set a span{font-size:10px;transform:none}

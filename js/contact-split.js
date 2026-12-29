@@ -11,8 +11,8 @@
   /* split: 0 = one button, 1 = four squares. icon[i] and label go 0..1 */
   var now={split:0,label:1,icon:[0,0,0,0]};
   var draw=function(){
-   var x0=c.closest(".stage")?0:63,s=now.split;
-   rects.forEach(function(r,i){var a={x:x0+i*88/3,y:5,w:48,h:48},b={x:i*68,y:0,w:58,h:58},m=function(k){return a[k]+(b[k]-a[k])*s};
+   var x0=c.closest(".stage")?0:80,s=now.split;
+   rects.forEach(function(r,i){var a={x:x0+i*88/3,y:5,w:48,h:48},b={x:i*76,y:0,w:68,h:58},m=function(k){return a[k]+(b[k]-a[k])*s};
     r.setAttribute("x",m("x")+20);r.setAttribute("y",m("y")+20);r.setAttribute("width",m("w"));r.setAttribute("height",m("h"));r.setAttribute("rx",10)});
    /* the liquid filter is only on while shapes move, so the resting edges stay crisp */
    if(s>.001&&s<.999)g.setAttribute("filter","url(#"+f.id+")");else g.removeAttribute("filter");
