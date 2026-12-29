@@ -1,7 +1,7 @@
 /* Contact button that splits, liquid-style, into four square links. Shapes are drawn in the SVG; js/contact-split.js moves them. */
 .csplit{--cs-fill:var(--ink);--cs-on:var(--bg);display:flex;justify-content:center;min-height:58px}
 .stage .csplit{--cs-fill:#F5F5F3;--cs-on:#111}
-html body .stage .s-links.csplit{display:flex;justify-content:flex-start;gap:0}
+@media (min-width:900px){html body .stage .s-links.csplit{display:flex;justify-content:flex-start;gap:0}}
 .csplit-box{position:relative;flex:none;width:262px;height:58px}
 .csplit-goo{position:absolute;left:-20px;top:-20px;width:302px;height:98px;overflow:visible;fill:var(--cs-fill);pointer-events:none}
 .csplit-btn{position:absolute;top:5px;left:63px;width:136px;height:48px;padding:0;border:0;border-radius:10px;background:none;color:var(--cs-on);font-family:inherit;font-size:.9375rem;font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent}
