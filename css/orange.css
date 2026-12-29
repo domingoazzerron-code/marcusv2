@@ -1,0 +1,14 @@
+/* A small touch of orange. Delete this file and its <link> to undo. */
+:root{--orange:#FF7A1A;--orange-ink:#F26B0F}
+/* hero: second headline line and the three check marks */
+html body .stage h1 .s-ln+.s-ln{color:var(--orange)}
+html body .stage :is(.s-promise,.promise) li svg{color:var(--orange);stroke:var(--orange)}
+html body .stage :is(.s-promise,.promise) li::before{border-color:var(--orange);background-color:var(--orange)}
+/* workflow: the "pay after you approve" tag */
+html body .wf-pill{background:var(--orange);color:#111}
+/* small markers */
+html body .wqi.on::before{background:var(--orange)}
+html body .abx-stats dd sup{color:var(--orange-ink)}
+html body .bp-save{background:var(--orange);color:#111}
+html body #sprog{background:var(--orange)}
+::selection{background:var(--orange);color:#111}
