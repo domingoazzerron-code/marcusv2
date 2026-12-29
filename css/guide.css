@@ -28,3 +28,6 @@ html body .gd .g-link:hover,html body .gd .g-link:focus-visible{border-color:tra
 html body .gd .g-link strong{font-size:1.1rem}
 html body .gd .g-link span{color:var(--muted);font-size:.9375rem;line-height:1.5}
 html body .gd article ul{list-style:disc}html body .gd article ol{list-style:decimal}
+
+/* Legal pages: their header shares the class name of the back-to-top button in site.css */
+html body header.top{display:block!important;position:static;opacity:1!important;visibility:visible!important;translate:none!important;transform:none!important;width:auto;height:auto;background:none;color:var(--ink);border-radius:0;box-shadow:none;font-size:1rem;cursor:auto}
