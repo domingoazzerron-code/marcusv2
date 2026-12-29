@@ -22,7 +22,8 @@ html body .wf li.wf-ok{border-top:0}
 html body .faq-intro h2,html body .faq-stage-h h3{margin-top:0;line-height:1.3!important}
 html body .faq-flow{margin-top:0}
 @media(max-width:760px){html body .faq-flow{margin-top:1.5rem}}
-html body .faq-more{grid-column:-2/-1;justify-self:start;text-align:left}
+html body .faq-more{justify-self:start;text-align:left;margin-top:-1.25rem}
+html body .faq-cta{border-bottom:0;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
 
 /* About */
 html body .abx-head{align-items:start}

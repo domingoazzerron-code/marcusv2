@@ -12,3 +12,22 @@ html body .abx-stats dd sup{color:var(--orange-ink)}
 html body .bp-save{background:var(--orange);color:#111}
 html body #sprog{background:var(--orange)}
 ::selection{background:var(--orange);color:#111}
+
+/* One short orange mark above every page and section title */
+html body main h1:not(.stage h1)::before,
+html body :is(#schH,.words h2,.abx-title h2,.faq-intro h2,.rv>h2,.pf-t h2,h2.pgk-h)::before{content:"";display:block;width:2rem;height:3px;margin:0 0 .9rem;background:var(--orange)}
+html body .words h2::before{margin-inline:0}
+/* links and small labels (darker orange on white so text stays readable) */
+:root{--orange-text:#B34F00}
+:root[data-theme="dark"]{--orange-text:#FF8A2A}
+html body .foot .f-h,html body .tl-num{color:var(--orange-text)}
+html body :is(.faq-cta,.faq-more,.back){text-decoration-color:var(--orange)}
+html body .faq summary::after{border-color:var(--orange)}
+/* choices and progress in the forms and pricing */
+html body :is(.qz,.pd) .pbar span{background:var(--orange)}
+html body .qz .qopt[aria-pressed="true"]{border-color:var(--orange)}
+html body .qz .qopt[aria-pressed="true"] i{background:var(--orange);border-color:var(--orange)}
+html body .qz .qopt[aria-pressed="true"] i::after{border-color:#111}
+html body .bp-opt:has(.bp-in:checked) .bp-tick{background:var(--orange);border-color:var(--orange);color:#111}
+html body .ptrust svg{color:var(--orange)}
+html body .pf-pill.is-on{box-shadow:inset 0 -3px 0 var(--orange)}
