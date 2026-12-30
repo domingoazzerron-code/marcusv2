@@ -19,3 +19,28 @@ html body :is(.btn,.pf-pill,.bp-sel,.bp-go,.sb-cta,.menu,.theme):active:not(:dis
   :root{--muted:#333333;--line:#767676}
   :root[data-theme="dark"]{--muted:#E6E6E3;--line:#8A8A87}
 }
+
+/* consistency: one page title size (home hero and 404 keep their own) */
+html body :is(.portfolio,.pricing,.chead,.gd,article.wrap,#pg-contact) h1{font-size:clamp(2.2rem,1.4rem + 3vw,3.5rem)}
+/* legal pages: section headings smaller than the title, same as the guides */
+html body>main>article.wrap h2{font-size:clamp(1.5rem,1.2rem + 1vw,2rem)}
+/* one top space on inner pages */
+html body :is(#pg-contact,#pg-portfolio>section>.wrap,#pg-pricing>section>.wrap){padding-top:24px!important}
+@media(min-width:761px){html body :is(#pg-contact,#pg-portfolio>section>.wrap,#pg-pricing>section>.wrap){padding-top:40px!important}}
+
+/* one orange, readable small labels */
+html body .abx-stats dd sup{color:var(--orange)}
+html body .csplit .csplit-set a span,html body .csplit-set span{font-size:11px}
+
+/* 200% text: wrap instead of running off screen */
+html body .soc{grid-template-columns:repeat(2,minmax(0,max-content))}
+html body .soc a{min-width:0;overflow-wrap:anywhere}
+html body .btn{max-width:100%;min-width:0;white-space:normal}
+html body :is(.bp-grid,.bp,.bp-main,.bp-list,.bp-li,.pd,.stage,.s-copy){min-width:0}
+html body .pricing :is(.wrap,.wrap>*,.wrap>*>*){min-width:0}
+html body .stage h1{font-size:min(clamp(3rem,1.2rem + 9vw,4.75rem),15vw)}
+html body :is(footer,article) a{overflow-wrap:anywhere}
+html body .pd :is(fieldset,.fstep,label,input,textarea,select){min-width:0;max-width:100%}
+html body .sb-tx{white-space:normal}
+html body .stage .btn{white-space:normal!important;padding-inline:clamp(8px,4vw,24px);text-align:center}
+html body .sb-cta{height:auto;min-height:44px}
