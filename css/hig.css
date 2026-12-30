@@ -1,0 +1,21 @@
+/* Apple HIG polish. Loaded last; delete the <link> to undo. */
+
+/* tap targets: at least 44x44 */
+html body :is(.f-links a,.f-legal a,.f-legal .linkbtn,.f-mail,.soc a,.sb-brand,.pf-pill,.bp-clr,.bp-ex){min-height:44px;min-width:44px}
+html body :is(.f-mail,.soc a,.sb-brand,.bp-ex){display:inline-flex;align-items:center}
+html body footer>.wrap>a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px}
+
+/* logo subtitle: at least 11px */
+html body :is(.sb-brand,.bt) small{font-size:.6875rem;letter-spacing:.16em}
+
+/* workflow numbers: 3:1 or better for large text */
+html body .wf li:not(.wf-ok) .wf-n{color:color-mix(in srgb,var(--ink) 55%,var(--bg))}
+
+/* pressed state */
+html body :is(.btn,.pf-pill,.bp-sel,.bp-go,.sb-cta,.menu,.theme):active:not(:disabled){opacity:.75}
+
+/* Increase Contrast setting */
+@media (prefers-contrast:more){
+  :root{--muted:#333333;--line:#767676}
+  :root[data-theme="dark"]{--muted:#E6E6E3;--line:#8A8A87}
+}

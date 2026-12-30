@@ -34,7 +34,7 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke
 :focus-visible{outline:2px solid var(--info);outline-offset:2px}
 .in,select{width:100%;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-height:40px;font-size:16px}
 textarea.in,.note{resize:vertical;width:100%;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:16px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--ink);color:var(--bg);border:1px solid var(--ink);border-radius:8px;padding:0 14px;min-height:40px;font-weight:600;text-decoration:none;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--ink);color:var(--bg);border:1px solid var(--ink);border-radius:8px;padding:0 14px;min-height:44px;font-weight:600;text-decoration:none;white-space:nowrap}
 .btn.ghost{background:var(--card);color:var(--ink);border-color:var(--line);font-weight:500}
 .btn.sm{min-height:34px;font-size:13px;padding:0 11px}
 .btn:disabled{opacity:.6}
@@ -186,12 +186,13 @@ input[type=checkbox]{width:17px;height:17px;accent-color:var(--ink)}
 #home .row{padding:12px}#home .row:last-child{border-bottom:0}#home button.row:hover{background:var(--hover)}
 .flow-l li.done,.flow-l li.cur{border-top-color:var(--brand)}
 @media(max-width:760px){.ni[aria-selected=true]{box-shadow:none;color:var(--brand)}}
+.in{min-height:44px}.chkl{min-height:44px;align-items:center}
 </style>
 <link rel="stylesheet" href="css/type.css?v=20261228h">
 </head>
 <body>
 
-<section class="login" id="login" hidden>
+<section class="login" id="login" role="main" hidden>
   <form id="lf" autocomplete="on">
     <h1>Marcus Wedding Studio</h1>
     
