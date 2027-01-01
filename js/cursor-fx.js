@@ -11,7 +11,7 @@
 
   /* ---------- hero parallax ---------- */
   var stage = d.querySelector(".stage");
-  if (stage && fine) {   /* no scroll parallax on touch screens: it costs smoothness */
+  if (stage && fine && innerWidth < 1024) {   /* no scroll parallax on touch screens: it costs smoothness */
     var tx = 0, ty = 0, x = 0, y = 0, sy = 0, vis = true, raf = 0;
     stage.classList.add("px-on");
     var set = function (n, v) { stage.style.setProperty(n, v.toFixed(3)); };

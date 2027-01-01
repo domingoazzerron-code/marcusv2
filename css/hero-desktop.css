@@ -1,0 +1,25 @@
+/* Desktop hero cleanup. Loaded last on index.html. Delete this file and its <link> to undo. */
+.lead-d,.lead-br{display:none}
+@media(min-width:1024px){
+.lead-d{display:inline}
+.lead-m,.m-test .test-pre{display:none}
+html body #hero{height:calc(100svh - 7.5rem)!important;min-height:520px!important;position:relative}
+html body #hero .s-scrim{background:linear-gradient(to top,rgb(0 0 0/.82),rgb(0 0 0/.35) 40%,transparent 70%)!important}
+html body #hero .s-copy{position:absolute!important;inset:auto 0 0 0!important;width:100%!important;max-width:none!important;height:auto!important;min-height:0!important;display:block!important;padding:0 3.5rem 3rem!important;margin:0!important;transform:none!important}
+html body #hero .s-in{display:block!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;transform:none!important}
+html body #hero :is(.eyebrow,.s-promise,.s-test,.s-links){display:none!important}
+html body #hero h1{max-width:none!important;white-space:nowrap;font-size:clamp(3rem,5.4vw,6rem)!important;line-height:1.05!important;margin:0 0 1.25rem!important}
+html body #hero h1 .s-ln{display:inline-block!important;margin-right:.25em}
+html body #hero .s-lead{max-width:34rem!important;width:auto!important;margin:0!important}
+html body #hero .s-btns{margin-top:1.5rem!important}
+html body #hero .s-btns .btn{white-space:nowrap}
+html body .m-strip{display:flex!important;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:.5rem 1.25rem;padding:1rem 0;border:0;font-size:.875rem}
+html body .m-strip>*{margin:0!important}
+html body .m-strip .m-promise{display:flex!important;flex-wrap:wrap;gap:.5rem 1rem;padding:0;list-style:none}
+html body .m-strip .m-promise li{display:flex;align-items:center;gap:.4rem;font-size:.875rem}
+html body .m-strip svg{width:16px;height:16px;fill:none;stroke:var(--orange);stroke-width:2}
+html body .m-strip .m-test{display:block!important}
+html body .m-strip .m-test a{display:inline-flex;align-items:center;min-height:44px;font-size:.875rem}
+html body .m-strip .m-csplit{display:none!important}
+}
+@media(min-width:1024px) and (max-width:1199px){html.ai-fab-on body .m-strip{padding-right:12rem}}
