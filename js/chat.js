@@ -18,8 +18,8 @@ var cl=el("button","ai-x","×");cl.type="button";cl.setAttribute("aria-label","C
 var log=el("div","ai-log");log.setAttribute("role","log");log.setAttribute("aria-live","polite");
 var chips=el("div","ai-chips");
 var form=el("form","ai-form");form.setAttribute("autocomplete","off");
-var inp=el("input","ai-in");inp.type="text";inp.maxLength=MAX;inp.placeholder="pricing, turnaround…";inp.setAttribute("aria-label","Your question");
-var go=el("button","ai-go","send ↵");go.type="submit";
+var inp=el("input","ai-in");inp.type="text";inp.maxLength=MAX;inp.placeholder="Ask a question";inp.setAttribute("aria-label","Your question");
+var go=el("button","ai-go","↑");go.type="submit";go.setAttribute("aria-label","Send");
 form.appendChild(inp);form.appendChild(go);
 var mic=window.MicInput?window.MicInput.attach(inp,{before:go}):null;
 var note=el("p","ai-note","AI assistant. Answers come from this website and can be wrong. For an exact price or deadline, send your brief.");
